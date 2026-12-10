@@ -1,0 +1,109 @@
+name: Build SYNSONICS
+
+# Builds only when a version tag is pushed (v1.2.3) or when started by hand.
+on:
+  push:
+    tags: [ "v*" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        run: echo "VER=$(grep -m1 -oE 'VERSION [0-9]+\.[0-9]+\.[0-9]+' CMakeLists.txt | cut -d' ' -f2)" >> $GITHUB_ENV
+      - name: Configure (universal, macOS 10.13+)
+        run: cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DCMAKE_OSX_ARCHITECTURES="arm64;x86_64" -DCMAKE_OSX_DEPLOYMENT_TARGET=10.13
+      - name: Build AU + VST3
+        run: cmake --build build --target SYNSONICS_AU SYNSONICS_VST3 --parallel
+      - name: Check minimum macOS of every binary (must run on Monterey)
+        run: |
+          set -e
+          for bin in build/SYNSONICS_artefacts/Release/AU/SYNSONICS.component/Contents/MacOS/SYNSONICS \
+                     build/SYNSONICS_artefacts/Release/VST3/SYNSONICS.vst3/Contents/MacOS/SYNSONICS; do
+            for arch in $(lipo -archs "$bin"); do
+              v=$(otool -arch $arch -l "$bin" | awk '/LC_BUILD_VERSION/{b=1} /LC_VERSION_MIN_MACOSX/{m=1} b&&/minos/{print $2; exit} m&&/ version/{print $2; exit}')
+              echo "$bin [$arch] minimum macOS $v"
+              if [ "$(printf '%s\n11.0\n' "$v" | sort -V | tail -1)" != "11.0" ]; then echo "::error::$bin ($arch) needs macOS $v - newer than 11.0"; exit 1; fi
+            done
+          done
+      - name: Ad-hoc sign
+        run: |
+          codesign --force --deep -s - build/SYNSONICS_artefacts/Release/AU/SYNSONICS.component
+          codesign --force --deep -s - build/SYNSONICS_artefacts/Release/VST3/SYNSONICS.vst3
+      - name: Validate AU (auval)
+        run: |
+          mkdir -p ~/Library/Audio/Plug-Ins/Components
+          cp -R build/SYNSONICS_artefacts/Release/AU/SYNSONICS.component ~/Library/Audio/Plug-Ins/Components/
+          killall -9 AudioComponentRegistrar || true
+          sleep 3
+          auval -v aumu Syns Tlab | tail -20
+          auval -v aumu Syns Tlab | grep -q "AU VALIDATION SUCCEEDED"
+      - name: Package (.pkg installer + plugins-only zip)
+        run: |
+          mkdir -p root/Library/Audio/Plug-Ins/Components root/Library/Audio/Plug-Ins/VST3 out
+          cp -R build/SYNSONICS_artefacts/Release/AU/SYNSONICS.component root/Library/Audio/Plug-Ins/Components/
+          cp -R build/SYNSONICS_artefacts/Release/VST3/SYNSONICS.vst3 root/Library/Audio/Plug-Ins/VST3/
+          pkgbuild --root root --identifier com.transistorlabs.synsonics.pkg --version "$VER" --install-location / out/SYNSONICS-$VER-Mac-Installer.pkg
+          (cd root/Library/Audio/Plug-Ins && zip -qry "$GITHUB_WORKSPACE/out/SYNSONICS-$VER-Mac-Plugins-Only.zip" Components VST3)
+      - uses: actions/upload-artifact@v4
+        with: { name: mac, path: out/* }
+
+  windows:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        shell: bash
+        run: echo "VER=$(grep -m1 -oE 'VERSION [0-9]+\.[0-9]+\.[0-9]+' CMakeLists.txt | cut -d' ' -f2)" >> $GITHUB_ENV
+      - name: Configure
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build VST3
+        run: cmake --build build --config Release --target SYNSONICS_VST3 --parallel
+      - name: Package (installer + plugins-only zip)
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force out | Out-Null
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$env:VER" "/Oout" packaging\synsonics.iss
+          Compress-Archive -Path build\SYNSONICS_artefacts\Release\VST3\SYNSONICS.vst3 -DestinationPath "out\SYNSONICS-$env:VER-Windows-Plugins-Only.zip"
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: out/* }
+
+  linux:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Version
+        run: echo "VER=$(grep -m1 -oE 'VERSION [0-9]+\.[0-9]+\.[0-9]+' CMakeLists.txt | cut -d' ' -f2)" >> $GITHUB_ENV
+      - name: Dependencies
+        run: sudo apt-get update && sudo apt-get install -y ninja-build libasound2-dev libfreetype6-dev libfontconfig1-dev libx11-dev libxrandr-dev libxinerama-dev libxcursor-dev libxext-dev libgl1-mesa-dev
+      - name: Build VST3
+        run: |
+          cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+          cmake --build build --target SYNSONICS_VST3 --parallel
+      - name: Package
+        run: |
+          mkdir -p out
+          tar -C build/SYNSONICS_artefacts/Release/VST3 -czf out/SYNSONICS-$VER-Linux-VST3.tar.gz SYNSONICS.vst3
+      - uses: actions/upload-artifact@v4
+        with: { name: linux, path: out/* }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [ mac, windows, linux ]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: dist, merge-multiple: true }
+      - name: Add documents
+        run: cp docs/*.pdf dist/
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: SYNSONICS ${{ github.ref_name }}
+          body_path: docs/RELEASE_NOTES.md
+          files: dist/*
