@@ -131,7 +131,6 @@ private:
 
     uint32_t seenTrig[syn::NumVoices] {};
     double flashUntil[syn::NumVoices] {};
-    juce::String lastStatus;
 
     void addKnob (const juce::String& id, juce::Point<float> c, const juce::String& tip);
     ui::LitKey* addKey (const juce::String& name, juce::Point<float> c, float w, float h, const juce::String& tip);

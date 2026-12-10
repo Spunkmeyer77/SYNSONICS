@@ -14,18 +14,18 @@ const juce::Point<float> sdAttack = { 862.0f, 386.0f };
 const juce::Point<float> ohAttack = { 1102.0f, 386.0f };
 const juce::Point<float> velocity = { 1591.0f, 134.0f };
 const juce::Point<float> topKeys[6] = { { 1654.0f, 138.0f }, { 1716.0f, 138.0f }, { 1778.0f, 138.0f }, { 1842.0f, 138.0f }, { 1904.0f, 138.0f }, { 1966.0f, 138.0f } };
-const juce::Point<float> patKeys[16] = { { 1533.0f, 461.0f }, { 1564.0f, 461.0f }, { 1595.0f, 461.0f }, { 1627.0f, 461.0f }, { 1658.0f, 461.0f }, { 1690.0f, 461.0f }, { 1721.0f, 461.0f }, { 1752.0f, 461.0f }, { 1784.0f, 461.0f }, { 1815.0f, 461.0f }, { 1846.0f, 461.0f }, { 1878.0f, 461.0f }, { 1909.0f, 461.0f }, { 1941.0f, 461.0f }, { 1972.0f, 461.0f }, { 2003.0f, 461.0f } };
-const juce::Rectangle<float> stepWindow { 1517.0f, 247.0f, 502.0f, 106.0f };
+const juce::Point<float> patKeys[16] = { { 1548.0f, 417.0f }, { 1611.0f, 417.0f }, { 1674.0f, 417.0f }, { 1737.0f, 417.0f }, { 1799.0f, 417.0f }, { 1862.0f, 417.0f }, { 1925.0f, 417.0f }, { 1988.0f, 417.0f }, { 1548.0f, 487.0f }, { 1611.0f, 487.0f }, { 1674.0f, 487.0f }, { 1737.0f, 487.0f }, { 1799.0f, 487.0f }, { 1862.0f, 487.0f }, { 1925.0f, 487.0f }, { 1988.0f, 487.0f } };
+const juce::Rectangle<float> stepWindow { 1517.0f, 180.0f, 502.0f, 196.0f };
 const juce::Point<float> padCentre[4] = { { 180.0f, 166.0f }, { 470.0f, 166.0f }, { 180.0f, 438.0f }, { 470.0f, 438.0f } };
 const float padRadius[4] = { 110.0f, 104.0f, 110.0f, 104.0f };
-// pad LEDs: tom1, cymbal, snare, tom2 (up to 2 each) and the centre LED (bass drum)
-const juce::Point<float> led_t1[2] = { { 287.0f, 268.0f }, { -10085.0f, -10195.0f } };
+// pad LEDs: tom1, cymbal, snare, tom2 (2 each) and the centre activity LED (any hit)
+const juce::Point<float> led_t1[2] = { { 84.0f, 268.0f }, { 287.0f, 268.0f } };
 const juce::Point<float> led_cy[2] = { { 372.0f, 66.0f }, { 372.0f, 268.0f } };
 const juce::Point<float> led_sd[2] = { { 84.0f, 334.0f }, { 287.0f, 334.0f } };
 const juce::Point<float> led_t2[2] = { { 372.0f, 334.0f }, { 576.0f, 334.0f } };
-const juce::Point<float> led_bd = { 326.0f, 301.0f };
+const juce::Point<float> led_activity = { 326.0f, 301.0f };
 constexpr float faderX = 2070.0f, faderTop = 104.0f, faderBottom = 504.0f;
-const juce::Point<float> versionAt = { 2019.0f, 370.0f };
-const juce::Point<float> statusAt = { 1520.0f, 370.0f };
-const juce::Rectangle<float> aboutHotspot { 1514.0f, 184.0f, 500.0f, 48.0f };
+const juce::Point<float> versionAt = { 2072.0f, 567.0f };
+constexpr float patternNumberDy = 30.0f;
+const juce::Rectangle<float> aboutHotspot { 1508.0f, 28.0f, 496.0f, 54.0f };
 }

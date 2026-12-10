@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.22)
 # Mac builds must run on macOS 10.13+ (and the user's Monterey) - set before project()
 set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version" FORCE)
 
-project(SYNSONICS VERSION 1.0.0 LANGUAGES C CXX)
+project(SYNSONICS VERSION 1.0.1 LANGUAGES C CXX)
 
 # Windows: static runtime so the plugin needs no Visual C++ redistributable
 set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
@@ -46,7 +46,8 @@ juce_add_binary_data(SynsonicsData SOURCES
     Resources/panel.png
     Resources/knob.png
     Resources/key_lit.png
-    Resources/fader_cap.png)
+    Resources/fader_cap.png
+    Resources/RobotoCondensed-Bold.ttf)
 
 target_sources(SYNSONICS PRIVATE
     Source/PluginProcessor.cpp

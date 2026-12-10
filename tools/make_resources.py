@@ -2,7 +2,7 @@
 import json, numpy as np
 from PIL import Image
 OX, OY, X1, Y1 = 86, 196, 2218, 800            # panel body inside the white margins
-pan = np.asarray(Image.open('SYNSONICS panel v2.png').convert('RGB')).copy()
+pan = np.asarray(Image.open('SYNSONICS panel v3.png').convert('RGB')).copy()
 orig = np.asarray(Image.open('panel.webp').convert('RGB'))
 # fader cap -> separate sprite; fill its spot with slot texture from above
 cap = orig[497:572, 2125:2187].copy()
@@ -12,7 +12,7 @@ body = pan[OY:Y1, OX:X1].copy()
 white = body.min(2) > 200          # slivers of background at the slanted edges
 body[white] = (22, 22, 23)
 Image.fromarray(body).save('../Resources/panel.png', optimize=False)
-L = json.load(open('synsonics_ui_layout_v2.json'))
+L = json.load(open('synsonics_ui_layout_v3.json'))
 # knob: face-centred square (face radius = 0.403 of the width), 256 px
 kn = Image.open('knob_v2.png').convert('RGBA')
 fx, fy = L['knob_sprite_face_centre']; FR = L['knob_face_radius']; H = int(1.24 * FR)
@@ -40,16 +40,16 @@ out.append(f"const juce::Rectangle<float> stepWindow {{ {x0 - OX}.0f, {y0 - OY}.
 pads = L['pads']
 out.append("const juce::Point<float> padCentre[4] = { " + ", ".join(P(*pads[n][:2]) for n in ['TOM 1', 'CYMBAL', 'SNARE', 'TOM 2']) + " };")
 out.append("const float padRadius[4] = { " + ", ".join(f"{pads[n][2]}.0f" for n in ['TOM 1', 'CYMBAL', 'SNARE', 'TOM 2']) + " };")
-out.append("// pad LEDs: tom1, cymbal, snare, tom2 (up to 2 each) and the centre LED (bass drum)")
-leds = {'t1': [(373, 464)], 'cy': [(458, 262), (458, 464)], 'sd': [(170, 530), (373, 530)], 't2': [(458, 530), (662, 530)]}
+out.append("// pad LEDs: tom1, cymbal, snare, tom2 (2 each) and the centre activity LED (any hit)")
+leds = {'t1': [(170, 464), (373, 464)], 'cy': [(458, 262), (458, 464)], 'sd': [(170, 530), (373, 530)], 't2': [(458, 530), (662, 530)]}
 for k, v in leds.items():
     v2 = v + [(-9999, -9999)] * (2 - len(v))
     out.append(f"const juce::Point<float> led_{k}[2] = {{ " + ", ".join(P(*q) for q in v2) + " };")
-out.append("const juce::Point<float> led_bd = " + P(412, 497) + ";")
+out.append("const juce::Point<float> led_activity = " + P(412, 497) + ";")
 out.append(f"constexpr float faderX = {2156 - OX}.0f, faderTop = {300 - OY}.0f, faderBottom = {700 - OY}.0f;")
-out.append(f"const juce::Point<float> versionAt = " + P(2105, 566) + ";")
-out.append(f"const juce::Point<float> statusAt = " + P(1606, 566) + ";")
-out.append(f"const juce::Rectangle<float> aboutHotspot {{ {1600 - OX}.0f, {380 - OY}.0f, {2100 - 1600}.0f, {48}.0f }};")
+out.append(f"const juce::Point<float> versionAt = " + P(*L["version_text_at"]) + ";")
+out.append(f"constexpr float patternNumberDy = {L['pattern_number_dy']}.0f;")
+out.append(f"const juce::Rectangle<float> aboutHotspot {{ {1594 - OX}.0f, {224 - OY}.0f, {2090 - 1594}.0f, {54}.0f }};")
 out.append("}")
 open('../Source/Layout.h', 'w').write("\n".join(out) + "\n")
 print('resources ok')

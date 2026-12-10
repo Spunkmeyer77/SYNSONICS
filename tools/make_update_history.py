@@ -12,6 +12,14 @@ VER = ParagraphStyle('v', fontName='Helvetica-Bold', fontSize=15, textColor=DARK
 B = ParagraphStyle('b', fontName='Helvetica', fontSize=10.5, leading=15, leftIndent=12, bulletIndent=0, textColor=DARK)
 
 RELEASES = [
+    ("Version 1.0.1", "Panel update", [
+        "Larger lettering across the panel: voice names, knob captions, key labels and pattern numbers.",
+        "The step LEDs are twice the size, in a taller LED window.",
+        "Bigger pattern keys, in two rows of eight (1-8 and 9-16).",
+        "The next pattern's number flashes yellow; the playing pattern's key stays lit.",
+        "Tom 1 pad now has two LEDs like the other pads; the centre LED is a general activity light that flashes on every hit.",
+        "Brand and logo moved above the sequencer keys; version number under the output fader.",
+    ]),
     ("Version 1.0.0", "First release", [
         "Five voices modelled on the 1981 Mattel Synsonics Drums and fitted to recordings of the original hardware: "
         "Bass Drum, Snare, Closed and Open Cymbal (sharing one voice, like the original), Tom 1 and Tom 2.",

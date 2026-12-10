@@ -8,9 +8,16 @@ using namespace juce;
 namespace
 {
     Image loadImg (const void* data, int size) { return ImageCache::getFromMemory (data, size); }
+    // the panel's printed lettering (Roboto Condensed Bold, embedded) for everything the plugin draws itself
+    Typeface::Ptr printTypeface()
+    {
+        static Typeface::Ptr tf = Typeface::createSystemTypefaceFor (BinaryData::RobotoCondensedBold_ttf, BinaryData::RobotoCondensedBold_ttfSize);
+        return tf;
+    }
     Font printFont (float h, bool italic = false)
     {
-        return Font (FontOptions().withHeight (h).withStyle (italic ? "Bold Italic" : "Bold"));
+        if (italic) return Font (FontOptions().withHeight (h).withStyle ("Bold Italic"));
+        return Font (FontOptions (printTypeface()).withHeight (h));
     }
     double nowMs() { return Time::getMillisecondCounterHiRes(); }
 }
@@ -64,16 +71,17 @@ void ui::StepGrid::paint (Graphics& g)
     const float cw = (float) getWidth() / 16.0f, ch = ((float) getHeight() - 16.0f) / 6.0f;
     const int pat = proc.currentPattern();
     const int play = proc.playingStep();
-    const float rr = 4.2f;
+    const float rr = jmin (cw, ch) * 0.27f;
     for (int r = 0; r < 6; ++r)
         for (int c = 0; c < 16; ++c)
         {
             const float x = cw * ((float) c + 0.5f), y = 8.0f + ch * ((float) r + 0.5f);
             if (proc.getStep (pat, r, c))
             {
-                ColourGradient glow (Colour (0x78ff2814), x, y, Colour (0x00ff2814), x + 12.0f, y, true);
+                const float gr = rr * 2.3f;
+                ColourGradient glow (Colour (0x78ff2814), x, y, Colour (0x00ff2814), x + gr, y, true);
                 g.setGradientFill (glow);
-                g.fillEllipse (x - 12.0f, y - 10.0f, 24.0f, 20.0f);
+                g.fillEllipse (x - gr, y - gr * 0.85f, 2 * gr, 1.7f * gr);
                 g.setColour (Colour (c == play ? 0xffffa080 : 0xffff4630));
                 g.fillEllipse (x - rr, y - rr, 2 * rr, 2 * rr);
                 g.setColour (Colour (0xffffbea0));
@@ -116,30 +124,36 @@ void ui::PatternKeys::paint (Graphics& g)
     const int playing = proc.currentPattern();
     const int next = proc.nextPattern();
     const bool blinkOn = ((int) (nowMs() / 260.0) % 2) == 0;
+    g.setFont (printFont (16.0f));
     for (int i = 0; i < 16; ++i)
     {
         const auto c = centres[(size_t) i];
-        const auto r = Rectangle<float> (34.0f, 38.0f).withCentre (c);
         if (i == playing)
-            g.drawImage (litImage, r, RectanglePlacement::stretchToFit);
-        else if (i == next)
+            g.drawImage (litImage, Rectangle<float> (50.0f, 54.0f).withCentre (c), RectanglePlacement::stretchToFit);
+        const auto nr = Rectangle<float> (40.0f, 18.0f).withCentre ({ c.x, c.y + Layout::patternNumberDy });
+        if (i == next && i != playing && blinkOn)
         {
-            g.setOpacity (blinkOn ? 0.75f : 0.18f);
-            g.drawImage (litImage, r, RectanglePlacement::stretchToFit);
-            g.setOpacity (1.0f);
+            const Colour yellow (0xffffd640);
+            for (float r : { 3.0f, 1.5f })
+            {
+                g.setColour (yellow.withAlpha (0.22f));
+                g.drawText (String (i + 1), nr.translated (r, 0), Justification::centred);
+                g.drawText (String (i + 1), nr.translated (-r, 0), Justification::centred);
+                g.drawText (String (i + 1), nr.translated (0, r), Justification::centred);
+                g.drawText (String (i + 1), nr.translated (0, -r), Justification::centred);
+            }
+            g.setColour (yellow);
         }
-        if (proc.patternUsed (i))
-        {
-            g.setColour (i == playing ? Colour (0xff3a0a06) : print);
-            g.fillEllipse (c.x + 7.0f, c.y - 13.0f, 4.0f, 4.0f);
-        }
+        else
+            g.setColour (print);
+        g.drawText (String (i + 1), nr, Justification::centred);
     }
 }
 
 void ui::PatternKeys::mouseDown (const MouseEvent& e)
 {
     for (int i = 0; i < 16; ++i)
-        if (Rectangle<float> (30.0f, 36.0f).withCentre (centres[(size_t) i]).contains (e.position))
+        if (Rectangle<float> (48.0f, 52.0f).withCentre (centres[(size_t) i]).contains (e.position))
         {
             proc.patternClick (i);
             repaint();
@@ -329,10 +343,10 @@ PanelView::PanelView (SynsonicsProcessor& p)
     grid.setBounds (Layout::stepWindow.toNearestInt());
     addAndMakeVisible (grid);
 
-    const auto kb = Rectangle<float>::leftTopRightBottom (Layout::patKeys[0].x - 20, Layout::patKeys[0].y - 22, Layout::patKeys[15].x + 20, Layout::patKeys[0].y + 22);
+    const auto kb = Rectangle<float>::leftTopRightBottom (Layout::patKeys[0].x - 28, Layout::patKeys[0].y - 30, Layout::patKeys[15].x + 28, Layout::patKeys[15].y + Layout::patternNumberDy + 12);
     patKeys.setBounds (kb.toNearestInt());
     for (auto c : Layout::patKeys) patKeys.centres.push_back (c - patKeys.getPosition().toFloat());
-    patKeys.setTooltip ("Patterns 1-16. Lit = playing, blinking = next. CHAIN on: click to add to the chain");
+    patKeys.setTooltip ("Patterns 1-16. Lit = playing, yellow flashing number = next. CHAIN on: click to add to the chain");
     addAndMakeVisible (patKeys);
 
     pads.setBounds (0, 0, 700, (int) Layout::panelH);
@@ -386,7 +400,7 @@ void PanelView::paint (Graphics& g)
 
 void PanelView::paintOverChildren (Graphics& g)
 {
-    // pad LEDs light when their voice plays (centre LED = bass drum)
+    // pad LEDs light when their voice plays; the centre LED is a general activity light
     const double t = nowMs();
     auto glow = [&g] (Point<float> c)
     {
@@ -399,16 +413,17 @@ void PanelView::paintOverChildren (Graphics& g)
         g.setColour (Colour (0xffffc8b0));
         g.fillEllipse (c.x - 2.2f, c.y - 2.2f, 4.4f, 4.4f);
     };
-    if (flashUntil[syn::BD] > t) glow (Layout::led_bd);
+    bool any = false;
+    for (auto f : flashUntil) any |= f > t;
+    if (any) glow (Layout::led_activity);
     if (flashUntil[syn::SD] > t) for (auto c : Layout::led_sd) glow (c);
     if (flashUntil[syn::CH] > t || flashUntil[syn::OH] > t) for (auto c : Layout::led_cy) glow (c);
     if (flashUntil[syn::T1] > t) for (auto c : Layout::led_t1) glow (c);
     if (flashUntil[syn::T2] > t) for (auto c : Layout::led_t2) glow (c);
 
     g.setColour (ui::print);
-    g.setFont (printFont (15.0f));
-    g.drawText (proc.statusText(), Rectangle<float> (Layout::statusAt.x, Layout::statusAt.y - 10, 380, 20), Justification::centredLeft);
-    g.drawText ("v" + String (JucePlugin_VersionString), Rectangle<float> (Layout::versionAt.x - 120, Layout::versionAt.y - 10, 120, 20), Justification::centredRight);
+    g.setFont (printFont (17.0f));
+    g.drawText ("v" + String (JucePlugin_VersionString), Rectangle<float> (90, 22).withCentre (Layout::versionAt), Justification::centred);
 }
 
 void PanelView::tick()
@@ -424,8 +439,6 @@ void PanelView::tick()
     if (ledsChanged) repaint (0, 40, 700, 520);
     grid.repaint();
     patKeys.repaint();
-    const auto st = proc.statusText();
-    if (st != lastStatus) { lastStatus = st; repaint (Rectangle<float> (Layout::statusAt.x, Layout::statusAt.y - 12, 400, 24).toNearestInt()); }
 }
 
 // ================================================================ editor
