@@ -110,6 +110,45 @@ int main (int argc, char** argv)
         juce::File f (argv[2]); f.deleteFile();
         juce::FileOutputStream os (f); juce::PNGImageFormat png; png.writeImageToStream (img, os);
         std::printf ("manual snapshot %dx%d\n", img.getWidth(), img.getHeight());
+
+        // extra manual shots: <out>_chain.png (chain 1 1 2 playing, next pattern flashing) and <out>_about.png
+        auto save = [&] (const juce::Image& im, const juce::String& suffix)
+        {
+            juce::File g (f.getParentDirectory().getChildFile (f.getFileNameWithoutExtension() + suffix + ".png"));
+            g.deleteFile(); juce::FileOutputStream o (g); juce::PNGImageFormat pf; pf.writeImageToStream (im, o);
+            std::printf ("manual shot %s\n", g.getFileName().toRawUTF8());
+        };
+        head.playing = false; midi.clear(); p->processBlock (buf, midi);
+        p->patternClick (1); p->clearPattern();
+        for (int s : { 0, 3, 6, 8, 10, 12 }) p->setStep (0, s, true);
+        for (int s : { 4, 12 }) p->setStep (1, s, true);
+        for (int s = 0; s < 16; s += 2) p->setStep (2, s, true);
+        for (int s : { 13, 14 }) p->setStep (4, s, true);
+        p->setStep (5, 15, true);
+        p->patternClick (0);
+        p->apvts.getParameter ("chain_on")->setValueNotifyingHost (1.0f);
+        p->chainClear();
+        for (int i : { 0, 0, 1 }) p->patternClick (i);
+        head.playing = true; head.ppq = 0;
+        runBars (1, nullptr);                                   // into the 2nd chain slot (pattern 1, next: 2)
+        const int blocks = (int) (0.4 * 4 * 60.0 / head.bpm * sr / bs);
+        for (int b = 0; b < blocks; ++b) { midi.clear(); p->processBlock (buf, midi); head.ppq += bs / sr * head.bpm / 60.0; }
+        std::unique_ptr<juce::AudioProcessorEditor> ed2 (p->createEditor());
+        ed2->setSize ((int) Layout_W, (int) Layout_H);
+        while (((int) (juce::Time::getMillisecondCounterHiRes() / 260.0) % 2) != 0
+               || std::fmod (juce::Time::getMillisecondCounterHiRes(), 260.0) > 150.0)
+            juce::Thread::sleep (5);
+        save (ed2->createComponentSnapshot (ed2->getLocalBounds(), true, 1.0f), "_chain");
+        std::function<void (juce::Component&)> showAbout = [&] (juce::Component& c)
+        {
+            for (auto* ch : c.getChildren())
+            {
+                if (dynamic_cast<ui::AboutOverlay*> (ch) != nullptr) { ch->setVisible (true); ch->toFront (false); }
+                showAbout (*ch);
+            }
+        };
+        showAbout (*ed);
+        save (ed->createComponentSnapshot (ed->getLocalBounds(), true, 1.0f), "_about");
         return 0;
     }
 

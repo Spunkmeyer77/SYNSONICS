@@ -11,4 +11,4 @@
 The Mac installer is not notarised by Apple, so macOS may say it "cannot be opened because it is from an unidentified developer".
 To install: **right-click (or Control-click) the .pkg, choose Open, then click Open** in the dialog. On recent macOS versions you may instead need to go to **System Settings > Privacy & Security** and click **Open Anyway**.
 
-See `SYNSONICS Update History.pdf` for what's new.
+See `SYNSONICS User Manual.pdf` for installation and how to use it, and `SYNSONICS Update History.pdf` for what's new.

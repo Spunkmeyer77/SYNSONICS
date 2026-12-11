@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>SYNSONICS User Manual 1.1.0</title>
+<style>
+@font-face { font-family: "SynCond"; src: url("SynCond-Bold.ttf"); font-weight: 700; }
+@page { size: A4; margin: 20mm 18mm 20mm 18mm;
+  @bottom-left { content: "SYNSONICS 1.1.0 · User Manual"; font: 8pt Inter; color: #8a8a90; }
+  @bottom-right { content: counter(page); font: 700 9pt SynCond; color: #e05a4c; }
+  @top-right { content: "TRANSISTOR LABS"; font: 700 8pt SynCond; letter-spacing: 1.5pt; color: #b0b0b5; } }
+@page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } @top-right { content: none; } }
+@page :first { margin: 0; }
+html { font-family: Inter, sans-serif; font-size: 9.6pt; line-height: 1.5; color: #222226; }
+.cover { page: cover; width: 210mm; height: 297mm; break-after: page; }
+.cover img { width: 210mm; height: 297mm; display: block; }
+h1, h2, h3, .cond { font-family: SynCond; font-weight: 700; }
+h2 { font-size: 20pt; color: #1c1c20; margin: 0 0 3mm; padding-bottom: 1.5mm; border-bottom: 2.2pt solid #e05a4c; break-after: avoid; }
+h2 .num { color: #e05a4c; margin-right: 3mm; }
+h3 { font-size: 12.5pt; color: #c2463a; margin: 4mm 0 1.5mm; break-after: avoid; }
+p { margin: 0 0 2.2mm; orphans: 3; widows: 3; }
+section.ch { break-inside: avoid; margin-bottom: 9mm; }
+section.long { break-before: page; break-inside: auto; }
+section.long > * { break-inside: avoid; }
+figure { margin: 3mm 0 4mm; break-inside: avoid; text-align: center; }
+figure img { max-width: 100%; border-radius: 2mm; }
+figure.shadow img { box-shadow: 0 1mm 3mm rgba(0,0,0,.25); }
+figcaption { font-size: 8.2pt; color: #6a6a72; margin-top: 1.5mm; font-style: italic; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.8pt; break-inside: avoid; }
+th { font-family: SynCond; font-weight: 700; text-align: left; background: #26262b; color: #fff; padding: 1.6mm 2.2mm; font-size: 9.4pt; letter-spacing: .3pt; }
+td { padding: 1.4mm 2.2mm; border-bottom: .5pt solid #e2e2e6; vertical-align: top; }
+tr:nth-child(even) td { background: #f6f6f8; }
+.k { display: inline-block; font-family: SynCond; font-weight: 700; font-size: 8.6pt; background: #3a3a40; color: #fff; padding: 0 1.6mm; border-radius: 1mm; letter-spacing: .3pt; }
+.note, .warn, .tip { border-radius: 2mm; padding: 2.6mm 3.4mm; margin: 3mm 0 4mm; break-inside: avoid; }
+.note { background: #eef5fc; border-left: 1.4mm solid #3a8ee0; }
+.warn { background: #fdf1ee; border-left: 1.4mm solid #e05a4c; }
+.tip { background: #f3faee; border-left: 1.4mm solid #5ab040; }
+.note b.t, .warn b.t, .tip b.t { font-family: SynCond; font-size: 10.5pt; display: block; margin-bottom: .6mm; }
+.warn b.t { color: #c2463a; } .note b.t { color: #2a72ba; } .tip b.t { color: #3f8a2a; }
+code { font-family: "DejaVu Sans Mono", monospace; font-size: 8.2pt; background: #f1f1f4; padding: .2mm 1mm; border-radius: .8mm; }
+.cols { display: flex; gap: 6mm; align-items: flex-start; }
+.cols > div { flex: 1; }
+ol.steps { padding-left: 0; list-style: none; counter-reset: s; margin: 1mm 0 3mm; }
+ol.steps li { counter-increment: s; position: relative; padding-left: 9mm; margin-bottom: 2mm; break-inside: avoid; }
+ol.steps li::before { content: counter(s); position: absolute; left: 0; top: -.2mm; width: 6mm; height: 6mm; border-radius: 3mm; background: #e05a4c; color: #fff; font: 700 9pt SynCond; text-align: center; line-height: 6mm; }
+ul { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
+/* mock dialogs */
+.mac { width: 78mm; margin: 2mm auto; background: #ececee; border-radius: 3mm; box-shadow: 0 1mm 4mm rgba(0,0,0,.3); padding: 5mm 5mm 4mm; text-align: center; font-size: 8pt; break-inside: avoid; }
+.mac .ico { width: 11mm; height: 11mm; margin: 0 auto 2mm; border-radius: 2.4mm; background: linear-gradient(#f2b24a, #e07a2a); color: #fff; font: 700 15pt SynCond; line-height: 11mm; }
+.mac .ttl { font-weight: 700; font-size: 8.8pt; margin-bottom: 1.5mm; }
+.mac .btns { display: flex; gap: 2mm; margin-top: 3mm; } .mac .btns span { flex: 1; background: #fff; border-radius: 1.4mm; padding: 1mm; box-shadow: 0 .2mm .6mm rgba(0,0,0,.2); }
+.mac .btns span.hl { background: #2f7cf6; color: #fff; outline: .7mm solid #e05a4c; outline-offset: .6mm; }
+.prefs { width: 100mm; margin: 2mm auto; background: #fff; border-radius: 3mm; box-shadow: 0 1mm 4mm rgba(0,0,0,.25); overflow: hidden; font-size: 8pt; break-inside: avoid; }
+.prefs .bar { background: #e6e6e9; padding: 1.5mm 3mm; font-weight: 700; }
+.prefs .bar i { display: inline-block; width: 2.4mm; height: 2.4mm; border-radius: 1.2mm; margin-right: 1mm; background: #ff5f57; } .prefs .bar i+i { background: #febc2e; } .prefs .bar i+i+i { background: #28c840; margin-right: 3mm; }
+.prefs .body { display: flex; } .prefs .side { width: 30mm; background: #f4f4f6; padding: 2mm; color: #555; } .prefs .side div { padding: .8mm 1.5mm; border-radius: 1mm; } .prefs .side .on { background: #2f7cf6; color: #fff; }
+.prefs .main { flex: 1; padding: 3mm; } .prefs .row { display: flex; justify-content: space-between; align-items: center; background: #f6f6f8; border-radius: 1.5mm; padding: 2mm; margin-top: 2mm; }
+.prefs .btn { background: #fff; border: .3mm solid #ccc; border-radius: 1.2mm; padding: .6mm 2mm; outline: .7mm solid #e05a4c; outline-offset: .6mm; white-space: nowrap; }
+.win { width: 88mm; margin: 2mm auto; background: #1f5fb4; color: #fff; padding: 5mm; font-size: 8pt; box-shadow: 0 1mm 4mm rgba(0,0,0,.3); break-inside: avoid; }
+.win .ttl { font-size: 13pt; margin-bottom: 2mm; } .win u { color: #fff; } .win .btns { text-align: right; margin-top: 4mm; }
+.win .btns span { display: inline-block; border: .3mm solid #fff; padding: 1mm 4mm; margin-left: 2mm; } .win .btns span.hl { outline: .7mm solid #ffd640; outline-offset: .6mm; }
+.toc { font-size: 10pt; } .toc div { display: flex; border-bottom: .4pt dotted #c8c8cc; padding: 1.1mm 0; }
+.toc div span:first-child { width: 9mm; color: #e05a4c; font-family: SynCond; font-weight: 700; } .toc div span:nth-child(2) { flex: 1; }
+.toc a { color: inherit; text-decoration: none; } .toc a.pn::after { content: target-counter(attr(href), page); font-family: SynCond; font-weight: 700; color: #555; } 
+.lead { font-size: 11pt; color: #3a3a40; }
+.pathbox { background: #24242a; color: #e8e8ea; font-family: "DejaVu Sans Mono", monospace; font-size: 8pt; border-radius: 2mm; padding: 2.5mm 3.5mm; margin: 2mm 0 3mm; break-inside: avoid; }
+.pathbox b { color: #ff8a7a; font-weight: normal; }
+.voicehead td:first-child { font-family: SynCond; font-weight: 700; font-size: 9.6pt; white-space: nowrap; }
+.sw { display: inline-block; width: 3mm; height: 3mm; border-radius: .6mm; vertical-align: -.4mm; margin-right: 1mm; }
+</style></head><body>
+
+<div class="cover"><img src="cover.png" alt="SYNSONICS User Manual"></div>
+
+<section class="ch">
+<h2>Contents</h2>
+<div class="toc">
+<div><span>1</span><span><a href="#welcome">Welcome</a></span><span><a class="pn" href="#welcome"></a></span></div>
+<div><span>2</span><span><a href="#history">The original Mattel Synsonics Drums</a></span><span><a class="pn" href="#history"></a></span></div>
+<div><span>3</span><span><a href="#req">System Requirements</a></span><span><a class="pn" href="#req"></a></span></div>
+<div><span>4</span><span><a href="#install-mac">Installation on macOS</a></span><span><a class="pn" href="#install-mac"></a></span></div>
+<div><span>5</span><span><a href="#install-win">Installation on Windows</a></span><span><a class="pn" href="#install-win"></a></span></div>
+<div><span>6</span><span><a href="#install-linux">Installation on Linux</a></span><span><a class="pn" href="#install-linux"></a></span></div>
+<div><span>7</span><span><a href="#first">Getting started in your DAW</a></span><span><a class="pn" href="#first"></a></span></div>
+<div><span>8</span><span><a href="#overview">Panel overview</a></span><span><a class="pn" href="#overview"></a></span></div>
+<div><span>9</span><span><a href="#pads">The pads</a></span><span><a class="pn" href="#pads"></a></span></div>
+<div><span>10</span><span><a href="#voices">The six voices</a></span><span><a class="pn" href="#voices"></a></span></div>
+<div><span>11</span><span><a href="#mixer">Mixing: mute, solo, velocity and output</a></span><span><a class="pn" href="#mixer"></a></span></div>
+<div><span>12</span><span><a href="#seq">The step sequencer</a></span><span><a class="pn" href="#seq"></a></span></div>
+<div><span>13</span><span><a href="#patterns">Patterns</a></span><span><a class="pn" href="#patterns"></a></span></div>
+<div><span>14</span><span><a href="#chain">Pattern chain</a></span><span><a class="pn" href="#chain"></a></span></div>
+<div><span>15</span><span><a href="#print">PRINT: drag your beat into the DAW</a></span><span><a class="pn" href="#print"></a></span></div>
+<div><span>16</span><span><a href="#midi">MIDI note map</a></span><span><a class="pn" href="#midi"></a></span></div>
+<div><span>17</span><span><a href="#saving">Saving, presets and automation</a></span><span><a class="pn" href="#saving"></a></span></div>
+<div><span>18</span><span><a href="#tips">Sound tips</a></span><span><a class="pn" href="#tips"></a></span></div>
+<div><span>19</span><span><a href="#about">About window, support and credits</a></span><span><a class="pn" href="#about"></a></span></div>
+</div>
+</section>
+
+<section class="ch" id="welcome">
+<h2><span class="num">1</span>Welcome</h2>
+<p class="lead">Thank you for choosing <b>SYNSONICS</b> by Transistor Labs: the 1981 Mattel Synsonics Drums, rebuilt as an AU and VST3 instrument for Mac, Windows and Linux.</p>
+<p>The sound engine was not guessed from a datasheet. Each voice was measured against recordings of a real Synsonics unit and fitted until the envelope and the spectrum matched: the triangle-wave toms with their falling pitch, the noisy snare with its short body, and the gated, hissy cymbal. On top of the original sound you get the things the 1981 box never had: tune, decay and pan for every voice, a reverse-style attack on the snare and open cymbal, a mixer with mute and solo, and a 16-step sequencer with 16 patterns, a pattern chain and drag-and-drop MIDI export.</p>
+<div class="cols">
+<div><h3>At a glance</h3><ul>
+<li>Six analog-modelled voices: Bass Drum, Snare, Closed Cymbal, Open Cymbal, Tom 1, Tom 2</li>
+<li>Four playable pads with velocity, laid out like the original</li>
+<li>Level, Tune, Decay and Pan per voice, plus Attack on Snare and Open Cymbal</li>
+<li>Mute and Solo per voice, Velocity Sensitivity, Output fader</li></ul></div>
+<div><h3>&nbsp;</h3><ul>
+<li>16-step sequencer locked to your DAW's tempo and transport</li>
+<li>16 pattern memories and a chain of up to 8 patterns</li>
+<li>PRINT key: drag the pattern or the whole chain into your DAW as MIDI</li>
+<li>General MIDI drum map, resizable window, everything saved with your project</li></ul></div>
+</div>
+</section>
+
+<section class="ch" id="history">
+<h2><span class="num">2</span>The original Mattel Synsonics Drums</h2>
+<p>In 1981 the toy giant Mattel, through its Mattel Electronics division, released the <b>Synsonics Drums</b> (model 5281): a battery-powered electronic drum kit with four touch pads, aimed at home players rather than studios. Underneath its plastic case sat a fully analog circuit. The toms were swept triangle oscillators, while the snare and cymbal were built from white noise, generated by a dedicated noise chip and shaped by filters and envelopes.</p>
+<p>The four pads (two toms, snare and cymbal) responded to how hard they were struck, and a simple memory let players record and replay parts with a tapped-in tempo. There was no MIDI and no external sync: the memory was lost at power-off, and the only extra connector was an input for a foot pedal. Reviewers then and since have described its character the same way. The bass drum is mostly a click, the snare and cymbal are raw white noise, and the toms are the stars: round, falling "pew" sounds that became part of the early-80s electronic sound.</p>
+<h3>Who played it</h3>
+<p>Mattel promoted the Synsonics with legendary jazz drummer <b>Buddy Rich</b>, who appeared in its television commercial, and rock drummers <b>Carmine Appice</b> and <b>Nigel Olsson</b> were also associated with it. Its most famous stage moment belongs to the Canadian band <b>Saga</b>: singer <b>Michael Sadler</b> played a Synsonics live in the drum duet "A Brief Case", trading fills with drummer Steve Negus on a Simmons kit. Over the years the cheap, sturdy little kit has turned up in the hands of many electronic and alternative artists, and it is often said to have been used by <b>Kraftwerk</b>, although how much is not documented.</p>
+<p>Today working units are collector's items. SYNSONICS keeps the sound of that box alive, without the batteries or the worn-out pads.</p>
+<p style="font-size:8pt;color:#7a7a80">Mattel and Synsonics are trademarks of Mattel, Inc. SYNSONICS by Transistor Labs is an independent product and is not affiliated with, or endorsed by, Mattel, Inc. or the artists named above.</p>
+</section>
+
+<section class="ch" id="req">
+<h2><span class="num">3</span>System Requirements</h2>
+<table>
+<tr><th style="width:22%"></th><th>macOS</th><th>Windows</th><th>Linux</th></tr>
+<tr><td><b>Operating system</b></td><td>macOS 10.13 High Sierra or later on Intel Macs; macOS 11 Big Sur or later on Apple Silicon (tested to run on macOS 12 Monterey and newer)</td><td>Windows 10 or 11, 64-bit</td><td>64-bit x86 distribution from 2022 or newer (built on Ubuntu 22.04, glibc 2.35)</td></tr>
+<tr><td><b>Processor</b></td><td>Universal binary: Apple Silicon (M1 and later) and Intel</td><td>x64 (Intel or AMD)</td><td>x86-64</td></tr>
+<tr><td><b>Plugin formats</b></td><td>Audio Unit (AU) and VST3</td><td>VST3</td><td>VST3</td></tr>
+<tr><td><b>Host</b></td><td colspan="3">A 64-bit DAW or host that loads AU or VST3 instruments and sends MIDI to them (for example Ableton Live, Logic Pro, Bitwig Studio, Cubase, Reaper, Studio One, FL Studio)</td></tr>
+<tr><td><b>Disk space</b></td><td>About 15 MB</td><td>About 10 MB</td><td>About 10 MB</td></tr>
+<tr><td><b>Memory &amp; CPU</b></td><td colspan="3">Very light: a few MB of RAM and a small fraction of one core. No samples are loaded; all sounds are generated in real time.</td></tr>
+<tr><td><b>Screen</b></td><td colspan="3">The window opens at 1035 × 593 pixels and can be resized from 637 × 365 up to 1592 × 912 pixels.</td></tr>
+</table>
+</section>
+
+<section class="long" id="install-mac">
+<h2><span class="num">4</span>Installation on macOS</h2>
+<p>Two downloads are available for the Mac. Use the <b>installer</b> unless you have a reason to place the files yourself.</p>
+<table><tr><th>File</th><th>What it does</th></tr>
+<tr><td><code>SYNSONICS-1.1.0-Mac-Installer.pkg</code></td><td>Installs the AU and the VST3 for all users</td></tr>
+<tr><td><code>SYNSONICS-1.1.0-Mac-Plugins-Only.zip</code></td><td>The same two plugins, to copy by hand</td></tr></table>
+
+<div class="warn"><b class="t">macOS security warning: the installer is not notarised</b>
+SYNSONICS is not notarised by Apple. The first time you open the installer, macOS will refuse to open it with a message like <i>"SYNSONICS-1.1.0-Mac-Installer.pkg" cannot be opened because it is from an unidentified developer</i> (or <i>"Apple could not verify…"</i>). This is expected and does not mean the file is damaged. Use one of the two methods below to open it.</div>
+
+<h3>Method 1: right-click and Open (macOS 12 Monterey to macOS 14 Sonoma)</h3>
+<div class="cols"><div>
+<ol class="steps">
+<li>Find the downloaded <code>.pkg</code> in Finder (usually in <b>Downloads</b>).</li>
+<li><b>Right-click</b> it (or hold <span class="k">CONTROL</span> and click) and choose <b>Open</b>.</li>
+<li>A dialog appears that now includes an <b>Open</b> button. Click <b>Open</b>.</li>
+<li>Follow the installer: <b>Continue</b>, <b>Install</b>, enter your Mac password when asked, then <b>Close</b>.</li>
+</ol></div>
+<div><div class="mac"><div class="ico">!</div><div class="ttl">macOS cannot verify the developer of "SYNSONICS-1.1.0-Mac-Installer.pkg". Are you sure you want to open it?</div>By opening this app, you will be overriding system security.<div class="btns"><span>Move to Trash</span><span>Cancel</span><span class="hl">Open</span></div></div>
+<p style="text-align:center;font-size:8pt;color:#6a6a72;font-style:italic">Illustration of the dialog: click <b>Open</b>.</p></div></div>
+
+<h3>Method 2: Privacy &amp; Security (macOS 15 Sequoia and later, or if Method 1 shows no Open button)</h3>
+<div class="cols"><div>
+<ol class="steps">
+<li>Double-click the <code>.pkg</code>. When macOS blocks it, click <b>Done</b> (or <b>OK</b>).</li>
+<li>Open <b>System Settings</b> (Apple menu) and choose <b>Privacy &amp; Security</b>.</li>
+<li>Scroll down to <b>Security</b>. You will see <i>"SYNSONICS-1.1.0-Mac-Installer.pkg" was blocked…</i> Click <b>Open Anyway</b>.</li>
+<li>Confirm with your password or Touch ID, click <b>Open</b> again, and run the installer.</li>
+</ol></div>
+<div><div class="prefs"><div class="bar"><i></i><i></i><i></i>Privacy &amp; Security</div><div class="body"><div class="side"><div>General</div><div>Appearance</div><div class="on">Privacy &amp; Security</div><div>Desktop &amp; Dock</div></div>
+<div class="main"><b>Security</b><div class="row"><span>"SYNSONICS-1.1.0-Mac-Installer.pkg" was blocked to protect your Mac.</span><span class="btn">Open Anyway</span></div></div></div></div>
+<p style="text-align:center;font-size:8pt;color:#6a6a72;font-style:italic">Illustration: the <b>Open Anyway</b> button appears for about an hour after the block.</p></div></div>
+
+<h3>Where the installer puts the plugins</h3>
+<div class="pathbox">/Library/Audio/Plug-Ins/<b>Components</b>/SYNSONICS.component &nbsp;&nbsp;← Audio Unit<br>/Library/Audio/Plug-Ins/<b>VST3</b>/SYNSONICS.vst3 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;← VST3</div>
+
+<h3>Installing from the plugins-only zip</h3>
+<ol class="steps">
+<li>Double-click the zip to unpack it. You get a <b>Components</b> folder and a <b>VST3</b> folder.</li>
+<li>In Finder choose <b>Go &gt; Go to Folder…</b> and type <code>/Library/Audio/Plug-Ins</code>.</li>
+<li>Copy <code>SYNSONICS.component</code> into <b>Components</b> and <code>SYNSONICS.vst3</code> into <b>VST3</b> (enter your password if asked).</li>
+<li>Because the files came from the internet, macOS may block the plugin when your DAW scans it. If so, open <b>Terminal</b> and run the two commands below, then restart your DAW.</li>
+</ol>
+<div class="pathbox">xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/Components/SYNSONICS.component<br>xattr -dr com.apple.quarantine /Library/Audio/Plug-Ins/VST3/SYNSONICS.vst3</div>
+<div class="note"><b class="t">Uninstalling</b>Delete <code>SYNSONICS.component</code> and <code>SYNSONICS.vst3</code> from the two folders above, then restart your DAW.</div>
+</section>
+
+<section class="ch" id="install-win">
+<h2><span class="num">5</span>Installation on Windows</h2>
+<div class="cols"><div>
+<ol class="steps">
+<li>Run <code>SYNSONICS-1.1.0-Windows-Installer.exe</code>.</li>
+<li>If Windows shows <b>"Windows protected your PC"</b> (Microsoft Defender SmartScreen), click <b>More info</b>, then <b>Run anyway</b>. The installer is not code-signed, which is why Windows warns about it.</li>
+<li>Accept the administrator prompt and click through the installer. SYNSONICS is installed to the standard VST3 folder:</li>
+</ol>
+<div class="pathbox">C:\Program Files\Common Files\<b>VST3</b>\SYNSONICS.vst3</div>
+<p><b>Plugins-only zip:</b> unpack <code>SYNSONICS-1.1.0-Windows-Plugins-Only.zip</code> and copy the <code>SYNSONICS.vst3</code> folder into the folder above.</p>
+<p><b>Uninstall:</b> use <b>Settings &gt; Apps</b>, or delete the <code>SYNSONICS.vst3</code> folder.</p>
+</div><div>
+<div class="win"><div class="ttl">Windows protected your PC</div>Microsoft Defender SmartScreen prevented an unrecognised app from starting. Running this app might put your PC at risk.<br><br><u>More info</u><br><br>App: SYNSONICS-1.1.0-Windows-Installer.exe<br>Publisher: Unknown publisher<div class="btns"><span class="hl">Run anyway</span><span>Don't run</span></div></div>
+<p style="text-align:center;font-size:8pt;color:#6a6a72;font-style:italic">Illustration: <b>Run anyway</b> appears after you click <b>More info</b>.</p></div></div>
+</section>
+
+<section class="ch" id="install-linux">
+<h2><span class="num">6</span>Installation on Linux</h2>
+<ol class="steps">
+<li>Download <code>SYNSONICS-1.1.0-Linux-VST3.tar.gz</code>.</li>
+<li>Unpack it into your personal VST3 folder (create it if it does not exist):</li>
+</ol>
+<div class="pathbox">mkdir -p ~/.vst3<br>tar -xzf SYNSONICS-1.1.0-Linux-VST3.tar.gz -C ~/.vst3</div>
+<p>For all users, unpack it into <code>/usr/lib/vst3</code> instead (with <code>sudo</code>). Then rescan plugins in your host (for example Bitwig Studio, Reaper or Ardour). SYNSONICS uses standard desktop libraries (X11, FreeType, ALSA) that every desktop distribution already includes.</p>
+</section>
+
+<section class="ch" id="first">
+<h2><span class="num">7</span>Getting started in your DAW</h2>
+<ol class="steps">
+<li><b>Rescan.</b> Restart your DAW, or run its plugin rescan. SYNSONICS appears as an <b>instrument</b> from the manufacturer <b>Transistor Labs</b>. In Logic Pro and GarageBand use the AU (Instrument &gt; AU Instruments &gt; Transistor Labs). Most other hosts use the VST3.</li>
+<li><b>Load it on an instrument (MIDI) track.</b> The panel opens straight away.</li>
+<li><b>Hit the pads</b> with the mouse to hear the voices. Click near the centre of a pad for a harder hit.</li>
+<li><b>Press Play in your DAW.</b> SYNSONICS opens with empty patterns. Click a few lights in the step grid and you will hear your beat in time with the song.</li>
+<li><b>Or play it from MIDI.</b> Draw notes on the track or play a keyboard or drum controller using the General MIDI drum map (C1 = Bass Drum, D1 = Snare, F#1 = Closed Cymbal, A#1 = Open Cymbal; see chapter 16).</li>
+</ol>
+<div class="tip"><b class="t">Resizing the window</b>Drag the bottom-right corner of the window to make SYNSONICS smaller or larger, from 40% up to 100% (full size, 1592 × 912). The shape of the panel always stays the same.</div>
+<div class="tip"><b class="t">Tooltips</b>Hold the mouse over any control for a moment to see what it does. Knobs show their current value in a small pop-up while you turn them.</div>
+<div class="note"><b class="t">Using knobs and keys</b>Drag a knob up or down to turn it. Double-click a knob to return it to its default setting. The grey keys light up red when they are switched on (SEQ, CHAIN, M, S) or while they are pressed.</div>
+</section>
+
+<section class="long" id="overview">
+<h2><span class="num">8</span>Panel overview</h2>
+<p>The panel has two decks. The <b>upper deck</b> is the instrument: the four pads on the left, the six voice channels in the middle and the output fader on the right. The <b>lower strip</b> is the sequencer: the sequencer keys and velocity knob on the left, the LED step grid in the middle and the 16 pattern keys on the right.</p>
+<figure><img src="fig_overview.png"><figcaption>The SYNSONICS 1.1.0 panel, with its sections marked A to H.</figcaption></figure>
+<table>
+<tr><th style="width:9%"></th><th style="width:22%">Section</th><th>What it does</th><th style="width:10%">Chapter</th></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#f28c33"></span><b>A</b></td><td>Pads</td><td>Play Tom 1, Cymbal, Snare and Tom 2 with the mouse; LEDs light up on every hit</td><td>9</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#40b3f2"></span><b>B</b></td><td>Voice channels</td><td>Level, Tune / Tone, Decay, Pan, Attack, Mute and Solo for the six voices</td><td>10, 11</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#8cd959"></span><b>C</b></td><td>Output</td><td>Master output fader and the version number</td><td>11</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#f266a6"></span><b>D</b></td><td>Logo</td><td>Click the SYNSONICS / Transistor Labs logo to open the About window</td><td>19</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#ffd133"></span><b>E</b></td><td>Sequencer keys</td><td>SEQ, CHAIN, DEL, CLR CH, PRINT, CLEAR</td><td>12 to 15</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#b38cf2"></span><b>F</b></td><td>Velocity</td><td>VEL SENS: how much velocity affects loudness</td><td>11</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#4de6cc"></span><b>G</b></td><td>Step grid</td><td>6 rows × 16 steps; click to program your beat</td><td>12</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#fa7359"></span><b>H</b></td><td>Patterns</td><td>16 pattern memories; select, queue and chain them</td><td>13, 14</td></tr>
+</table>
+</section>
+
+<section class="ch" id="pads">
+<h2><span class="num">9</span>The pads</h2>
+<div class="cols"><div style="flex:0 0 78mm"><figure style="margin-top:0"><img src="fig_pads.png"><figcaption>Pad layout, as on the original. Yellow rings: the pad LEDs and the centre activity LED.</figcaption></figure></div>
+<div>
+<p>The four big pads are laid out like those of the 1981 kit: <b>Tom 1</b> top left, <b>Cymbal</b> top right, <b>Snare</b> bottom left and <b>Tom 2</b> bottom right.</p>
+<ul>
+<li><b>Click</b> a pad to play it. Like the piezo pads of the original, hits <b>near the centre are louder</b> and hits near the rim are softer.</li>
+<li>The cymbal pad plays the <b>Open Cymbal</b>. Hold <span class="k">SHIFT</span> while clicking to play the <b>Closed Cymbal</b>.</li>
+<li>Every pad has <b>two LEDs</b> that flash when its voice plays, whether from the pad, the sequencer or MIDI.</li>
+<li>The single <b>centre LED</b> is the general activity light: it flashes on every hit of any voice, including the Bass Drum, which has no pad.</li>
+</ul>
+<p>The <b>Bass Drum</b> is played from the step sequencer or from MIDI (note C1 / 36).</p>
+</div></div>
+</section>
+
+<section class="long" id="voices">
+<h2><span class="num">10</span>The six voices</h2>
+<div class="cols"><div style="flex:0 0 58mm"><figure style="margin-top:0"><img src="fig_strip.png"><figcaption>The Snare channel: four knobs, the Attack knob, and Mute / Solo.</figcaption></figure></div>
+<div>
+<p>Each voice has its own channel in section B, from left to right: <b>Bass Drum, Snare, Closed Cym, Open Cym, Tom 1, Tom 2</b>. Every channel has the same four knobs:</p>
+<table><tr><th style="width:22%">Knob</th><th>What it does</th></tr>
+<tr><td><b>LEVEL</b></td><td>Volume of the voice, 0–100%. 80% is unity gain (the level of the original circuit).</td></tr>
+<tr><td><b>TUNE</b></td><td>Pitch in semitones. On the two cymbal channels this knob is called <b>TONE</b> and moves the noise colour down from bright (0) to dark (−24).</td></tr>
+<tr><td><b>DECAY</b></td><td>Length of the sound, as a percentage of the original length. 100% = the hardware's decay.</td></tr>
+<tr><td><b>PAN</b></td><td>Position in the stereo field, from L50 to R50. All voices start in the centre.</td></tr>
+<tr><td><b>ATTACK</b><br><span style="font-size:8pt">Snare and Open Cym only</span></td><td>From 0.1 ms to 2 seconds. At the default the hit is sharp, as on the hardware. Turning it up makes the sound <b>swell in like a reversed sample</b> and then cut off sharply at its peak.</td></tr></table>
+</div></div>
+
+<h3>Ranges and default settings</h3>
+<table class="voicehead">
+<tr><th>Voice</th><th>Level (default)</th><th>Tune / Tone range</th><th>Decay range (default)</th><th>Attack (default)</th><th>Pan</th></tr>
+<tr><td>Bass Drum</td><td>0–100% (80%)</td><td>−12 to +12 semitones</td><td>25–400% (67%)</td><td>–</td><td>L50–R50 (C)</td></tr>
+<tr><td>Snare</td><td>0–100% (24.6%)</td><td>−12 to +12 semitones</td><td>25–400% (100%)</td><td>0.1 ms–2 s (0.8 ms)</td><td>L50–R50 (C)</td></tr>
+<tr><td>Closed Cym</td><td>0–100% (30.3%)</td><td>Tone −24 to 0</td><td>25–400% (100%)</td><td>–</td><td>L50–R50 (C)</td></tr>
+<tr><td>Open Cym</td><td>0–100% (28%)</td><td>Tone −24 to 0</td><td>25–1000% (100%)</td><td>0.1 ms–2 s (1.5 ms)</td><td>L50–R50 (C)</td></tr>
+<tr><td>Tom 1</td><td>0–100% (54.8%)</td><td>−30 to +30 semitones</td><td>25–400% (100%)</td><td>–</td><td>L50–R50 (C)</td></tr>
+<tr><td>Tom 2</td><td>0–100% (54.8%)</td><td>−12 to +12 semitones</td><td>25–400% (100%)</td><td>–</td><td>L50–R50 (C)</td></tr>
+</table>
+<p style="font-size:8.4pt;color:#6a6a72">Tune and Tone start at 0. Tom 1 has a wider range because it was the tunable tom on the original kit.</p>
+
+<h3>How each voice sounds</h3>
+<table><tr><th style="width:18%">Voice</th><th>Character and circuit</th></tr>
+<tr><td><b>Bass Drum</b></td><td>On the original the bass drum is little more than a click from a pulse through a filter. SYNSONICS keeps that click and adds a short pitched body that falls in pitch, so that Tune and Decay have something to shape. Lower the Decay for the clicky 1981 kick; raise it for a deeper, longer drum.</td></tr>
+<tr><td><b>Snare</b></td><td>Filtered white noise from the noise chip, with a short tonal "body" underneath, as in the hardware. Tune moves both the noise filter and the body.</td></tr>
+<tr><td><b>Closed / Open Cym</b></td><td>Bright, high-passed noise with a gated decay: short for Closed, long for Open. As on the original they share one circuit, so <b>a Closed hit chokes a ringing Open cymbal</b> (and the other way round), like a real hi-hat.</td></tr>
+<tr><td><b>Tom 1 / Tom 2</b></td><td>The signature Synsonics sound: a triangle-wave oscillator whose pitch drops as the volume fades. Tom 2 sits higher and rings longer. Push Tom 1's Tune up for laser-like zaps, or down for deep rumbles.</td></tr></table>
+</section>
+
+<section class="ch" id="mixer">
+<h2><span class="num">11</span>Mixing: mute, solo, velocity and output</h2>
+<div class="cols"><div>
+<h3>Mute and Solo</h3>
+<p>At the bottom of each channel are two keys: <span class="k">M</span> (Mute) and <span class="k">S</span> (Solo). They light up when on.</p>
+<ul><li><b>M</b> silences that voice.</li>
+<li><b>S</b> plays only the soloed voices. You can solo several voices at once. While any voice is soloed, all others are silent.</li>
+<li>Mute and Solo fade in and out smoothly, so they don't click, and they also work in the middle of a playing pattern.</li></ul>
+<h3>VEL SENS (velocity sensitivity)</h3>
+<p>The VEL SENS knob in the sequencer strip sets how much the strength of a hit (pad position or MIDI velocity) changes the loudness. At <b>0%</b> every hit is equally loud, like a classic drum machine. At <b>100%</b> soft notes are very quiet. The default is <b>50%</b>. Sequencer steps always play at a fixed strong velocity (100).</p>
+</div>
+<div style="flex:0 0 55mm"><figure style="margin-top:0"><img src="fig_output.png"><figcaption>The output section on the right of the upper deck.</figcaption></figure>
+<h3>Output fader</h3>
+<p>The <b>OUT</b> fader is the master volume, from −70 dB to +6 dB. The default is 0 dB. The plugin's version number is printed below it.</p></div></div>
+</section>
+
+<section class="long" id="seq">
+<h2><span class="num">12</span>The step sequencer</h2>
+<p>The step sequencer plays a one-bar pattern of <b>16 steps</b>, one step per 16th note. It always follows your DAW: it runs when you press <b>Play</b>, stops when you stop, and follows the tempo and song position, so your beat is always in time with the rest of the track. Pattern changes happen on the bar line.</p>
+<figure><img src="fig_grid.png" style="width:118mm"><figcaption>The LED step grid: six rows (one per voice) and 16 steps. Lit LEDs are notes. Steps 1, 5, 9 and 13 are the four beats of the bar.</figcaption></figure>
+<h3>Programming a beat</h3>
+<table><tr><th style="width:12%">Row</th><th style="width:26%">Voice</th><th>Tip</th></tr>
+<tr><td><b>BD</b></td><td>Bass Drum</td><td>Steps 1, 5, 9, 13 for four-on-the-floor</td></tr>
+<tr><td><b>SD</b></td><td>Snare</td><td>Steps 5 and 13 for a backbeat</td></tr>
+<tr><td><b>CH</b></td><td>Closed Cymbal</td><td>Every odd step for 8th notes</td></tr>
+<tr><td><b>OH</b></td><td>Open Cymbal</td><td>If OH and CH are on the same step, the closed cymbal wins</td></tr>
+<tr><td><b>T1</b></td><td>Tom 1</td><td>Great for fills near the end of the bar</td></tr>
+<tr><td><b>T2</b></td><td>Tom 2</td><td>Answer Tom 1 one step later</td></tr></table>
+<ul>
+<li><b>Click</b> an LED to switch a step on (bright red) or off.</li>
+<li><b>Click and drag</b> along a row (or across rows) to paint several steps at once. If the first LED you click was off, dragging switches steps on; if it was on, dragging switches them off.</li>
+<li>While playing, a <b>brighter running light</b> shows the current step.</li>
+<li>You can edit while the DAW is playing; changes are heard on the next pass.</li>
+</ul>
+<h3>Sequencer keys</h3>
+<div class="cols"><div style="flex:0 0 58mm"><figure style="margin-top:0"><img src="fig_seqkeys.png"><figcaption>The six sequencer keys and the VEL SENS knob.</figcaption></figure></div>
+<div><table><tr><th style="width:22%">Key</th><th>Function</th></tr>
+<tr><td><span class="k">SEQ</span></td><td>Sequencer on (lit) or off. When off, the patterns are silent but still keep time, so you can drop the beat in and out. The pads and MIDI always play. It is on by default.</td></tr>
+<tr><td><span class="k">CHAIN</span></td><td>Chain mode on or off (chapter 14).</td></tr>
+<tr><td><span class="k">DEL</span></td><td>Removes the last pattern from the chain.</td></tr>
+<tr><td><span class="k">CLR CH</span></td><td>Empties the whole chain.</td></tr>
+<tr><td><span class="k">PRINT</span></td><td>Drag it into your DAW to drop the beat as a MIDI clip (chapter 15).</td></tr>
+<tr><td><span class="k">CLEAR</span></td><td>Erases all steps of the current pattern. <b>There is no undo</b>, so use your DAW's preset save first if you want to keep a version.</td></tr></table></div></div>
+</section>
+
+<section class="ch" id="patterns">
+<h2><span class="num">13</span>Patterns</h2>
+<figure><img src="fig_patterns.png" style="width:100mm"><figcaption>The 16 pattern keys. The lit key is the pattern that is playing (and that the step grid shows).</figcaption></figure>
+<p>SYNSONICS has <b>16 pattern memories</b>. When you first load the plugin, all patterns are empty.</p>
+<ul>
+<li><b>When the DAW is stopped</b>, clicking a pattern key selects that pattern immediately. The step grid shows it and you can edit it.</li>
+<li><b>While the DAW is playing</b>, clicking a pattern key <b>queues</b> it: the current pattern plays to the end of its bar, then the new one starts on the next downbeat, so changes are always in time. The number of the queued pattern <b>flashes yellow</b> until it starts.</li>
+<li>Changed your mind? Click the playing pattern again before the bar ends to cancel the change.</li>
+</ul>
+</section>
+
+<section class="ch" id="chain">
+<h2><span class="num">14</span>Pattern chain</h2>
+<p>A chain plays up to <b>8 patterns</b> one after another, one bar each, and then starts again from the first. Use it to build longer grooves, such as three bars of a main beat and one bar of a fill.</p>
+<figure><img src="fig_chain.png"><figcaption>A chain of 1 – 1 – 2 playing: pattern 1 is lit, the running light shows the current step, and the "2" flashes yellow because pattern 2 is next.</figcaption></figure>
+<ol class="steps">
+<li>Press <span class="k">CHAIN</span> so it lights up.</li>
+<li>Click the pattern keys in the order you want them to play. Every click adds one pattern to the end of the chain, and the same pattern may be added more than once (for example <b>1, 1, 1, 2</b>). The maximum is 8.</li>
+<li>Press Play in your DAW. The chain always starts from its first pattern when playback starts, and moves to the next pattern at each bar line. The number of the next pattern flashes yellow.</li>
+<li>Made a mistake? <span class="k">DEL</span> removes the last pattern and <span class="k">CLR CH</span> empties the chain.</li>
+</ol>
+<p>Switch CHAIN off to return to normal pattern selection; the chain is kept and comes back when you switch CHAIN on again. To edit a pattern that is in the chain, switch CHAIN off, select the pattern and edit it.</p>
+</section>
+
+<section class="ch" id="print">
+<h2><span class="num">15</span>PRINT: drag your beat into the DAW</h2>
+<p>The <span class="k">PRINT</span> key turns your beat into a standard MIDI clip, ready to edit, copy or send to other drum instruments.</p>
+<ol class="steps">
+<li>Press and hold the mouse on <span class="k">PRINT</span> (it lights up).</li>
+<li>Drag it out of the SYNSONICS window and drop it on a MIDI track or into the arrangement of your DAW.</li>
+<li>A MIDI clip appears. With CHAIN <b>off</b> it contains the current pattern (one bar). With CHAIN <b>on</b> it contains the whole chain (one bar per pattern).</li>
+</ol>
+<p>The clip uses the General MIDI drum notes from chapter 16, so it plays back on SYNSONICS itself (remember to switch SEQ off, or the beat will play twice) or on any GM drum kit. All notes have velocity 100 and are one 16th note long.</p>
+<div class="note"><b class="t">Good to know</b>Dragging works in hosts that accept MIDI files dropped from a plugin window, such as Ableton Live, Logic Pro, Bitwig Studio, Reaper and Studio One. SYNSONICS writes a temporary MIDI file for the drag and deletes it again by itself afterwards, so nothing is left on your disk.</div>
+</section>
+
+<section class="ch" id="midi">
+<h2><span class="num">16</span>MIDI note map</h2>
+<p>SYNSONICS uses the <b>General MIDI drum map</b>, so drum controllers, pad controllers and MIDI drum loops play the right sounds straight away. Neighbouring GM notes are mapped too, so common drum layouts work without changes. MIDI notes play together with the sequencer and the pads, on any MIDI channel.</p>
+<figure>
+<svg width="160mm" height="54mm" viewBox="0 0 640 216" xmlns="http://www.w3.org/2000/svg" font-family="SynCond" font-weight="700">
+<!-- white keys: 35 36 38 40 41 43 45 47 48 50 -->
+<g stroke="#555" stroke-width="1.5">
+<rect x="20" y="20" width="60" height="150" fill="#fdc39c"/>
+<rect x="80" y="20" width="60" height="150" fill="#fdc39c"/>
+<rect x="140" y="20" width="60" height="150" fill="#ffaaa0"/>
+<rect x="200" y="20" width="60" height="150" fill="#ffaaa0"/>
+<rect x="260" y="20" width="60" height="150" fill="#b9d8ff"/>
+<rect x="320" y="20" width="60" height="150" fill="#b9d8ff"/>
+<rect x="380" y="20" width="60" height="150" fill="#b9d8ff"/>
+<rect x="440" y="20" width="60" height="150" fill="#c5ecb0"/>
+<rect x="500" y="20" width="60" height="150" fill="#c5ecb0"/>
+<rect x="560" y="20" width="60" height="150" fill="#c5ecb0"/>
+</g>
+<g stroke="#333" stroke-width="1.5">
+<rect x="120" y="20" width="40" height="92" fill="#c2463a"/>
+<rect x="180" y="20" width="40" height="92" fill="#ececec"/>
+<rect x="300" y="20" width="40" height="92" fill="#e8b830"/>
+<rect x="360" y="20" width="40" height="92" fill="#e8b830"/>
+<rect x="420" y="20" width="40" height="92" fill="#a36ae0"/>
+<rect x="540" y="20" width="40" height="92" fill="#ececec"/>
+</g>
+<g font-size="15" text-anchor="middle" fill="#222">
+<text x="50" y="158">35</text><text x="110" y="158">36</text><text x="170" y="158">38</text><text x="230" y="158">40</text><text x="290" y="158">41</text><text x="350" y="158">43</text><text x="410" y="158">45</text><text x="470" y="158">47</text><text x="530" y="158">48</text><text x="590" y="158">50</text>
+<text x="140" y="104" fill="#fff">37</text><text x="200" y="104" fill="#888">39</text><text x="320" y="104">42</text><text x="380" y="104">44</text><text x="440" y="104" fill="#fff">46</text><text x="560" y="104" fill="#888">49</text>
+<text x="80" y="200" font-size="17" fill="#c66a2c">BASS DRUM</text>
+<text x="200" y="200" font-size="17" fill="#c2463a">SNARE (+ 37)</text>
+<text x="350" y="200" font-size="17" fill="#2f6fc0">TOM 2</text>
+<text x="350" y="12" font-size="14" fill="#a88210">CLOSED CYM (42, 44)</text>
+<text x="470" y="12" font-size="14" fill="#7a46b8" text-anchor="start">  OPEN CYM (46)</text>
+<text x="530" y="200" font-size="17" fill="#3f8a2a">TOM 1</text>
+</g></svg>
+<figcaption>Coloured keys play SYNSONICS; grey keys (39, 49) are not used.</figcaption></figure>
+<table><tr><th>Voice</th><th>Main note</th><th>Also responds to</th><th>PRINT writes</th></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#fdc39c"></span>Bass Drum</td><td>36 (C1)</td><td>35</td><td>36</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#ffaaa0"></span>Snare</td><td>38 (D1)</td><td>37, 40</td><td>38</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#e8b830"></span>Closed Cym</td><td>42 (F#1)</td><td>44</td><td>42</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#a36ae0"></span>Open Cym</td><td>46 (A#1)</td><td>–</td><td>46</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#c5ecb0"></span>Tom 1</td><td>48 (C2)</td><td>47, 50</td><td>48</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#b9d8ff"></span>Tom 2</td><td>45 (A1)</td><td>41, 43</td><td>45</td></tr></table>
+<p style="font-size:8.4pt;color:#6a6a72">Note names follow the convention of Ableton Live and Logic Pro (36 = C1). Some DAWs call note 36 "C2".</p>
+</section>
+
+<section class="ch" id="saving">
+<h2><span class="num">17</span>Saving, presets and automation</h2>
+<ul>
+<li><b>Saved with your project:</b> every knob, key and fader, all 16 patterns, the chain and the selected pattern are stored in your DAW project and come back exactly when you reopen it.</li>
+<li><b>Presets:</b> use your DAW's own preset system (for example the preset menu in the plugin window header) to save and recall complete SYNSONICS setups, including the patterns.</li>
+<li><b>Automation:</b> all knobs, the Mute, Solo, SEQ and CHAIN keys and the output fader can be automated and MIDI-mapped in your DAW. Parameters have clear names such as <i>Bass Drum Level</i>, <i>Tom 1 Tune</i>, <i>Snare Attack</i> or <i>Output</i>.</li>
+</ul>
+</section>
+
+<section class="ch" id="tips">
+<h2><span class="num">18</span>Sound tips</h2>
+<div class="cols"><div>
+<div class="tip"><b class="t">Reverse snare swell</b>Turn the snare's ATTACK up to around 200–500 ms and program the snare one or two steps before the beat. It sucks in like a reversed tape hit and cuts off on the beat.</div>
+<div class="tip"><b class="t">Washy open cymbal</b>Open Cym DECAY up to 600–1000% with a little ATTACK turns the cymbal into a long, breathing noise sweep. Use TONE to darken it.</div>
+<div class="tip"><b class="t">Real hi-hat behaviour</b>Program a Closed Cym on the step after an Open Cym: the closed hit chokes the open one, just like closing a hi-hat pedal.</div>
+</div><div>
+<div class="tip"><b class="t">Electro zaps</b>Tom 1 TUNE at +18 to +30 with a short DECAY gives the classic early-80s laser "pew". Answer it with Tom 2 tuned down.</div>
+<div class="tip"><b class="t">Machine feel or human feel</b>VEL SENS at 0% for hard, even electro beats; 70–100% when playing live from a pad controller.</div>
+<div class="tip"><b class="t">Authentic 1981</b>Start from the defaults: they match the original. Keep the Bass Drum DECAY low for the hardware's clicky kick, and pan the toms apart for width.</div>
+</div></div>
+</section>
+
+<section class="ch" id="about">
+<h2><span class="num">19</span>About window, support and credits</h2>
+<div class="cols"><div style="flex:0 0 78mm"><figure style="margin-top:0" class="shadow"><img src="fig_about.png"><figcaption>The About window.</figcaption></figure></div>
+<div>
+<p>Click the <b>SYNSONICS / Transistor Labs</b> logo in the sequencer strip to open the About window. It shows the version and links to the store and to support. Click anywhere to close it.</p>
+<h3>Support</h3>
+<p>Questions, bug reports or ideas? Write to <b>ticcoross@gmail.com</b>. Please include the SYNSONICS version (shown under the output fader), your operating system and your DAW.</p>
+<p>More instruments and devices: <b>ticcoross.gumroad.com</b></p>
+</div></div>
+<h3>Credits and trademarks</h3>
+<p style="font-size:8.6pt">SYNSONICS © Transistor Labs. Sound engine fitted to recordings of an original Mattel Synsonics Drums. Panel font: Roboto Condensed (SIL Open Font License). Built with JUCE. Mattel and Synsonics are trademarks of Mattel, Inc. VST is a registered trademark of Steinberg Media Technologies GmbH. Audio Units, Logic Pro, GarageBand and macOS are trademarks of Apple Inc. Windows is a trademark of Microsoft Corporation. All other names are trademarks of their respective owners and are used only to describe compatibility or history. Transistor Labs is not affiliated with any of these companies.</p>
+</section>
+
+</body></html>
