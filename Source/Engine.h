@@ -14,7 +14,7 @@ struct EngineParams
 {
     float lvl[NumVoices]  { 80.0f, 24.6f, 30.3f, 28.0f, 54.8f, 54.8f };   // 0..100, 80 = unity
     float tune[NumVoices] { 0, 0, 0, 0, 0, 0 };         // semitones (cymbals: tone -24..0)
-    float dec[NumVoices]  { 67, 100, 100, 100, 100, 100 }; // percent
+    float dec[NumVoices]  { 67, 100, 100, 32.5143967f, 100, 100 }; // percent
     float pan[NumVoices]  { 0, 0, 0, 0, 0, 0 };         // -50..50
     float on[NumVoices]   { 1, 1, 1, 1, 1, 1 };         // mute / solo result
     float sdAtt = 0.8f, ohAtt = 1.5f;                   // ms

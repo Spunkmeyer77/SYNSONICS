@@ -1,4 +1,4 @@
-# Figures for the SYNSONICS v1.1.0 user manual (colour). Run from this folder.
+# Figures for the SYNSONICS v1.1.1 user manual (colour). Run from this folder.
 import cairocffi as cairo, io, math
 from PIL import Image, ImageFilter
 
@@ -192,7 +192,7 @@ def cover():
     text(cr, 'ANALOG DRUM INSTRUMENT  ·  AU / VST3', W / 2, 960, 66, (0.85, 0.85, 0.86), 'c')
     cr.set_source_rgb(*RED); cr.rectangle(W / 2 - 160, 1040, 320, 8); cr.fill()
     text(cr, 'USER MANUAL', W / 2, 2720, 150, (1, 1, 1), 'c')
-    text(cr, 'VERSION 1.1.0', W / 2, 2860, 70, RED, 'c')
+    text(cr, 'VERSION 1.1.1', W / 2, 2860, 70, RED, 'c')
     text(cr, 'Modelled on the 1981 Mattel Synsonics Drums', W / 2, 2970, 56, (0.70, 0.70, 0.72), 'c', bold=False)
     # Transistor Labs logo: hexagon TR + wordmark
     cx, cy, r = W / 2 - 330, 3250, 70

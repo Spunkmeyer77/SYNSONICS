@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>SYNSONICS User Manual 1.1.0</title>
+<html lang="en"><head><meta charset="utf-8"><title>SYNSONICS User Manual 1.1.1</title>
 <style>
 @font-face { font-family: "SynCond"; src: url("SynCond-Bold.ttf"); font-weight: 700; }
 @page { size: A4; margin: 20mm 18mm 20mm 18mm;
-  @bottom-left { content: "SYNSONICS 1.1.0 · User Manual"; font: 8pt Inter; color: #8a8a90; }
+  @bottom-left { content: "SYNSONICS 1.1.1 · User Manual"; font: 8pt Inter; color: #8a8a90; }
   @bottom-right { content: counter(page); font: 700 9pt SynCond; color: #e05a4c; }
   @top-right { content: "TRANSISTOR LABS"; font: 700 8pt SynCond; letter-spacing: 1.5pt; color: #b0b0b5; } }
 @page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } @top-right { content: none; } }
@@ -139,11 +139,11 @@ ul { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
 <h2><span class="num">4</span>Installation on macOS</h2>
 <p>Two downloads are available for the Mac. Use the <b>installer</b> unless you have a reason to place the files yourself.</p>
 <table><tr><th>File</th><th>What it does</th></tr>
-<tr><td><code>SYNSONICS-1.1.0-Mac-Installer.pkg</code></td><td>Installs the AU and the VST3 for all users</td></tr>
-<tr><td><code>SYNSONICS-1.1.0-Mac-Plugins-Only.zip</code></td><td>The same two plugins, to copy by hand</td></tr></table>
+<tr><td><code>SYNSONICS-1.1.1-Mac-Installer.pkg</code></td><td>Installs the AU and the VST3 for all users</td></tr>
+<tr><td><code>SYNSONICS-1.1.1-Mac-Plugins-Only.zip</code></td><td>The same two plugins, to copy by hand</td></tr></table>
 
 <div class="warn"><b class="t">macOS security warning: the installer is not notarised</b>
-SYNSONICS is not notarised by Apple. The first time you open the installer, macOS will refuse to open it with a message like <i>"SYNSONICS-1.1.0-Mac-Installer.pkg" cannot be opened because it is from an unidentified developer</i> (or <i>"Apple could not verify…"</i>). This is expected and does not mean the file is damaged. Use one of the two methods below to open it.</div>
+SYNSONICS is not notarised by Apple. The first time you open the installer, macOS will refuse to open it with a message like <i>"SYNSONICS-1.1.1-Mac-Installer.pkg" cannot be opened because it is from an unidentified developer</i> (or <i>"Apple could not verify…"</i>). This is expected and does not mean the file is damaged. Use one of the two methods below to open it.</div>
 
 <h3>Method 1: right-click and Open (macOS 12 Monterey to macOS 14 Sonoma)</h3>
 <div class="cols"><div>
@@ -153,7 +153,7 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <li>A dialog appears that now includes an <b>Open</b> button. Click <b>Open</b>.</li>
 <li>Follow the installer: <b>Continue</b>, <b>Install</b>, enter your Mac password when asked, then <b>Close</b>.</li>
 </ol></div>
-<div><div class="mac"><div class="ico">!</div><div class="ttl">macOS cannot verify the developer of "SYNSONICS-1.1.0-Mac-Installer.pkg". Are you sure you want to open it?</div>By opening this app, you will be overriding system security.<div class="btns"><span>Move to Trash</span><span>Cancel</span><span class="hl">Open</span></div></div>
+<div><div class="mac"><div class="ico">!</div><div class="ttl">macOS cannot verify the developer of "SYNSONICS-1.1.1-Mac-Installer.pkg". Are you sure you want to open it?</div>By opening this app, you will be overriding system security.<div class="btns"><span>Move to Trash</span><span>Cancel</span><span class="hl">Open</span></div></div>
 <p style="text-align:center;font-size:8pt;color:#6a6a72;font-style:italic">Illustration of the dialog: click <b>Open</b>.</p></div></div>
 
 <h3>Method 2: Privacy &amp; Security (macOS 15 Sequoia and later, or if Method 1 shows no Open button)</h3>
@@ -161,11 +161,11 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <ol class="steps">
 <li>Double-click the <code>.pkg</code>. When macOS blocks it, click <b>Done</b> (or <b>OK</b>).</li>
 <li>Open <b>System Settings</b> (Apple menu) and choose <b>Privacy &amp; Security</b>.</li>
-<li>Scroll down to <b>Security</b>. You will see <i>"SYNSONICS-1.1.0-Mac-Installer.pkg" was blocked…</i> Click <b>Open Anyway</b>.</li>
+<li>Scroll down to <b>Security</b>. You will see <i>"SYNSONICS-1.1.1-Mac-Installer.pkg" was blocked…</i> Click <b>Open Anyway</b>.</li>
 <li>Confirm with your password or Touch ID, click <b>Open</b> again, and run the installer.</li>
 </ol></div>
 <div><div class="prefs"><div class="bar"><i></i><i></i><i></i>Privacy &amp; Security</div><div class="body"><div class="side"><div>General</div><div>Appearance</div><div class="on">Privacy &amp; Security</div><div>Desktop &amp; Dock</div></div>
-<div class="main"><b>Security</b><div class="row"><span>"SYNSONICS-1.1.0-Mac-Installer.pkg" was blocked to protect your Mac.</span><span class="btn">Open Anyway</span></div></div></div></div>
+<div class="main"><b>Security</b><div class="row"><span>"SYNSONICS-1.1.1-Mac-Installer.pkg" was blocked to protect your Mac.</span><span class="btn">Open Anyway</span></div></div></div></div>
 <p style="text-align:center;font-size:8pt;color:#6a6a72;font-style:italic">Illustration: the <b>Open Anyway</b> button appears for about an hour after the block.</p></div></div>
 
 <h3>Where the installer puts the plugins</h3>
@@ -186,25 +186,25 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <h2><span class="num">5</span>Installation on Windows</h2>
 <div class="cols"><div>
 <ol class="steps">
-<li>Run <code>SYNSONICS-1.1.0-Windows-Installer.exe</code>.</li>
+<li>Run <code>SYNSONICS-1.1.1-Windows-Installer.exe</code>.</li>
 <li>If Windows shows <b>"Windows protected your PC"</b> (Microsoft Defender SmartScreen), click <b>More info</b>, then <b>Run anyway</b>. The installer is not code-signed, which is why Windows warns about it.</li>
 <li>Accept the administrator prompt and click through the installer. SYNSONICS is installed to the standard VST3 folder:</li>
 </ol>
 <div class="pathbox">C:\Program Files\Common Files\<b>VST3</b>\SYNSONICS.vst3</div>
-<p><b>Plugins-only zip:</b> unpack <code>SYNSONICS-1.1.0-Windows-Plugins-Only.zip</code> and copy the <code>SYNSONICS.vst3</code> folder into the folder above.</p>
+<p><b>Plugins-only zip:</b> unpack <code>SYNSONICS-1.1.1-Windows-Plugins-Only.zip</code> and copy the <code>SYNSONICS.vst3</code> folder into the folder above.</p>
 <p><b>Uninstall:</b> use <b>Settings &gt; Apps</b>, or delete the <code>SYNSONICS.vst3</code> folder.</p>
 </div><div>
-<div class="win"><div class="ttl">Windows protected your PC</div>Microsoft Defender SmartScreen prevented an unrecognised app from starting. Running this app might put your PC at risk.<br><br><u>More info</u><br><br>App: SYNSONICS-1.1.0-Windows-Installer.exe<br>Publisher: Unknown publisher<div class="btns"><span class="hl">Run anyway</span><span>Don't run</span></div></div>
+<div class="win"><div class="ttl">Windows protected your PC</div>Microsoft Defender SmartScreen prevented an unrecognised app from starting. Running this app might put your PC at risk.<br><br><u>More info</u><br><br>App: SYNSONICS-1.1.1-Windows-Installer.exe<br>Publisher: Unknown publisher<div class="btns"><span class="hl">Run anyway</span><span>Don't run</span></div></div>
 <p style="text-align:center;font-size:8pt;color:#6a6a72;font-style:italic">Illustration: <b>Run anyway</b> appears after you click <b>More info</b>.</p></div></div>
 </section>
 
 <section class="ch" id="install-linux">
 <h2><span class="num">6</span>Installation on Linux</h2>
 <ol class="steps">
-<li>Download <code>SYNSONICS-1.1.0-Linux-VST3.tar.gz</code>.</li>
+<li>Download <code>SYNSONICS-1.1.1-Linux-VST3.tar.gz</code>.</li>
 <li>Unpack it into your personal VST3 folder (create it if it does not exist):</li>
 </ol>
-<div class="pathbox">mkdir -p ~/.vst3<br>tar -xzf SYNSONICS-1.1.0-Linux-VST3.tar.gz -C ~/.vst3</div>
+<div class="pathbox">mkdir -p ~/.vst3<br>tar -xzf SYNSONICS-1.1.1-Linux-VST3.tar.gz -C ~/.vst3</div>
 <p>For all users, unpack it into <code>/usr/lib/vst3</code> instead (with <code>sudo</code>). Then rescan plugins in your host (for example Bitwig Studio, Reaper or Ardour). SYNSONICS uses standard desktop libraries (X11, FreeType, ALSA) that every desktop distribution already includes.</p>
 </section>
 
@@ -225,7 +225,7 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <section class="long" id="overview">
 <h2><span class="num">8</span>Panel overview</h2>
 <p>The panel has two decks. The <b>upper deck</b> is the instrument: the four pads on the left, the six voice channels in the middle and the output fader on the right. The <b>lower strip</b> is the sequencer: the sequencer keys and velocity knob on the left, the LED step grid in the middle and the 16 pattern keys on the right.</p>
-<figure><img src="fig_overview.png"><figcaption>The SYNSONICS 1.1.0 panel, with its sections marked A to H.</figcaption></figure>
+<figure><img src="fig_overview.png"><figcaption>The SYNSONICS 1.1.1 panel, with its sections marked A to H.</figcaption></figure>
 <table>
 <tr><th style="width:9%"></th><th style="width:22%">Section</th><th>What it does</th><th style="width:10%">Chapter</th></tr>
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#f28c33"></span><b>A</b></td><td>Pads</td><td>Play Tom 1, Cymbal, Snare and Tom 2 with the mouse; LEDs light up on every hit</td><td>9</td></tr>
@@ -273,7 +273,7 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <tr><td>Bass Drum</td><td>0–100% (80%)</td><td>−12 to +12 semitones</td><td>25–400% (67%)</td><td>–</td><td>L50–R50 (C)</td></tr>
 <tr><td>Snare</td><td>0–100% (24.6%)</td><td>−12 to +12 semitones</td><td>25–400% (100%)</td><td>0.1 ms–2 s (0.8 ms)</td><td>L50–R50 (C)</td></tr>
 <tr><td>Closed Cym</td><td>0–100% (30.3%)</td><td>Tone −24 to 0</td><td>25–400% (100%)</td><td>–</td><td>L50–R50 (C)</td></tr>
-<tr><td>Open Cym</td><td>0–100% (28%)</td><td>Tone −24 to 0</td><td>25–1000% (100%)</td><td>0.1 ms–2 s (1.5 ms)</td><td>L50–R50 (C)</td></tr>
+<tr><td>Open Cym</td><td>0–100% (28%)</td><td>Tone −24 to 0</td><td>25–1000% (32.5%)</td><td>0.1 ms–2 s (1.5 ms)</td><td>L50–R50 (C)</td></tr>
 <tr><td>Tom 1</td><td>0–100% (54.8%)</td><td>−30 to +30 semitones</td><td>25–400% (100%)</td><td>–</td><td>L50–R50 (C)</td></tr>
 <tr><td>Tom 2</td><td>0–100% (54.8%)</td><td>−12 to +12 semitones</td><td>25–400% (100%)</td><td>–</td><td>L50–R50 (C)</td></tr>
 </table>
