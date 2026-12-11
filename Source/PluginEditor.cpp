@@ -307,7 +307,7 @@ PanelView::PanelView (SynsonicsProcessor& p)
         addKnob (k + "_tune", Layout::tune[v], String (vn[v]) + (cym ? " tone" : " tune"));
         addKnob (k + "_dec", Layout::decay[v], String (vn[v]) + " decay");
         addKnob (k + "_pan", Layout::pan[v], String (vn[v]) + " pan");
-        const float kw = v == syn::CH ? 38.0f : 46.0f, kh = v == syn::CH ? 42.0f : 50.0f;
+        const float kw = Layout::msKeyW, kh = Layout::msKeyH;   // same Mute / Solo keys in every channel
         auto* m = addKey ("M", Layout::mute[v], kw, kh, String (vn[v]) + " mute");
         auto* s = addKey ("S", Layout::solo[v], kw, kh, String (vn[v]) + " solo");
         m->setClickingTogglesState (true); s->setClickingTogglesState (true);

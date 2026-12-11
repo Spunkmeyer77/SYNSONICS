@@ -8,8 +8,9 @@ const juce::Point<float> level[6] = { { 732.0f, 138.0f }, { 862.0f, 138.0f }, { 
 const juce::Point<float> tune[6] = { { 732.0f, 200.0f }, { 862.0f, 200.0f }, { 974.0f, 200.0f }, { 1102.0f, 200.0f }, { 1254.0f, 200.0f }, { 1396.0f, 200.0f } };
 const juce::Point<float> decay[6] = { { 732.0f, 262.0f }, { 862.0f, 262.0f }, { 974.0f, 262.0f }, { 1102.0f, 262.0f }, { 1254.0f, 262.0f }, { 1396.0f, 262.0f } };
 const juce::Point<float> pan[6] = { { 732.0f, 324.0f }, { 862.0f, 324.0f }, { 974.0f, 324.0f }, { 1102.0f, 324.0f }, { 1254.0f, 324.0f }, { 1396.0f, 324.0f } };
-const juce::Point<float> mute[6] = { { 701.0f, 477.0f }, { 841.0f, 477.0f }, { 955.0f, 477.0f }, { 1073.0f, 477.0f }, { 1225.0f, 477.0f }, { 1372.0f, 477.0f } };
-const juce::Point<float> solo[6] = { { 760.0f, 477.0f }, { 882.0f, 477.0f }, { 992.0f, 477.0f }, { 1132.0f, 477.0f }, { 1286.0f, 477.0f }, { 1423.0f, 477.0f } };
+const juce::Point<float> mute[6] = { { 713.0f, 477.0f }, { 843.5f, 477.0f }, { 954.5f, 477.0f }, { 1082.5f, 477.0f }, { 1235.0f, 477.0f }, { 1377.0f, 477.0f } };
+const juce::Point<float> solo[6] = { { 751.0f, 477.0f }, { 881.5f, 477.0f }, { 992.5f, 477.0f }, { 1120.5f, 477.0f }, { 1273.0f, 477.0f }, { 1415.0f, 477.0f } };
+constexpr float msKeyW = 32.0f, msKeyH = 35.0f;   // same Mute / Solo keys in every channel
 const juce::Point<float> sdAttack = { 862.0f, 386.0f };
 const juce::Point<float> ohAttack = { 1102.0f, 386.0f };
 const juce::Point<float> velocity = { 336.0f, 792.0f };
