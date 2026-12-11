@@ -2,6 +2,8 @@
 #include <juce_gui_extra/juce_gui_extra.h>
 #include "../Source/PluginProcessor.h"
 #include "../Source/PluginEditor.h"
+#include "../Source/Layout.h"
+static const float Layout_W = Layout::panelW, Layout_H = Layout::panelH;
 juce::AudioProcessor* JUCE_CALLTYPE createPluginFilter();
 
 struct FakeHead : juce::AudioPlayHead
@@ -89,6 +91,27 @@ int main (int argc, char** argv)
         w->writeFromAudioSampleBuffer (rec, 0, rec.getNumSamples());
     }
     std::printf ("peak %.2f\n", rec.getMagnitude (0, rec.getNumSamples()));
+
+    // manual screenshot mode: a groove on pattern 1, full size
+    if (argc > 3 && juce::String (argv[3]) == "manual")
+    {
+        p->apvts.getParameter ("chain_on")->setValueNotifyingHost (0.0f);
+        p->patternClick (0);
+        p->clearPattern();
+        for (int s : { 0, 6, 8, 11 }) p->setStep (0, s, true);
+        for (int s : { 4, 12 }) p->setStep (1, s, true);
+        for (int s = 0; s < 16; s += 2) p->setStep (2, s, true);
+        p->setStep (2, 14, false); p->setStep (3, 14, true);
+        p->setStep (4, 13, true); p->setStep (5, 15, true);
+        p->patternClick (1); p->patternClick (0);
+        std::unique_ptr<juce::AudioProcessorEditor> ed (p->createEditor());
+        ed->setSize ((int) Layout_W, (int) Layout_H);
+        auto img = ed->createComponentSnapshot (ed->getLocalBounds(), true, 1.0f);
+        juce::File f (argv[2]); f.deleteFile();
+        juce::FileOutputStream os (f); juce::PNGImageFormat png; png.writeImageToStream (img, os);
+        std::printf ("manual snapshot %dx%d\n", img.getWidth(), img.getHeight());
+        return 0;
+    }
 
     // editor snapshot
     {

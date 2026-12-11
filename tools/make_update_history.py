@@ -12,6 +12,13 @@ VER = ParagraphStyle('v', fontName='Helvetica-Bold', fontSize=15, textColor=DARK
 B = ParagraphStyle('b', fontName='Helvetica', fontSize=10.5, leading=15, leftIndent=12, bulletIndent=0, textColor=DARK)
 
 RELEASES = [
+    ("Version 1.1.0", "New layout", [
+        "Redesigned panel: pads and mixer on the upper deck, the sequencer as a full-width strip below. "
+        "The window is much less wide (about 1035 x 593 when it opens).",
+        "Bigger step LEDs and bigger pattern keys in the new sequencer strip.",
+        "Output fader moved to the right end of the upper deck, with the version under it.",
+        "Click SYNSONICS / Transistor Labs in the sequencer strip to open the About window.",
+    ]),
     ("Version 1.0.2", "New default levels", [
         "New default levels, balanced by ear: Bass Drum 80%, Snare 24.6%, Closed Cymbal 30.3%, Open Cymbal 28%, Tom 1 and Tom 2 54.8%.",
     ]),

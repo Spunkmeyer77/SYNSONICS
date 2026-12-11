@@ -129,7 +129,7 @@ void ui::PatternKeys::paint (Graphics& g)
     {
         const auto c = centres[(size_t) i];
         if (i == playing)
-            g.drawImage (litImage, Rectangle<float> (50.0f, 54.0f).withCentre (c), RectanglePlacement::stretchToFit);
+            g.drawImage (litImage, Rectangle<float> (Layout::patKeyW, Layout::patKeyH).withCentre (c), RectanglePlacement::stretchToFit);
         const auto nr = Rectangle<float> (40.0f, 18.0f).withCentre ({ c.x, c.y + Layout::patternNumberDy });
         if (i == next && i != playing && blinkOn)
         {
@@ -153,7 +153,7 @@ void ui::PatternKeys::paint (Graphics& g)
 void ui::PatternKeys::mouseDown (const MouseEvent& e)
 {
     for (int i = 0; i < 16; ++i)
-        if (Rectangle<float> (48.0f, 52.0f).withCentre (centres[(size_t) i]).contains (e.position))
+        if (Rectangle<float> (Layout::patKeyW - 4.0f, Layout::patKeyH - 4.0f).withCentre (centres[(size_t) i]).contains (e.position))
         {
             proc.patternClick (i);
             repaint();
@@ -318,16 +318,16 @@ PanelView::PanelView (SynsonicsProcessor& p)
     addKnob ("oh_att", Layout::ohAttack, "Open cymbal attack (turn up for a reverse-style swell)");
     addKnob ("velsens", Layout::velocity, "Velocity sensitivity");
 
-    auto* seq = addKey ("SEQ", Layout::topKeys[0], 54, 56, "Sequencer on / off");
-    auto* chn = addKey ("CHAIN", Layout::topKeys[1], 54, 56, "Chain mode: pattern keys add patterns to the chain");
+    auto* seq = addKey ("SEQ", Layout::topKeys[0], Layout::topKeyW, Layout::topKeyH, "Sequencer on / off");
+    auto* chn = addKey ("CHAIN", Layout::topKeys[1], Layout::topKeyW, Layout::topKeyH, "Chain mode: pattern keys add patterns to the chain");
     seq->setClickingTogglesState (true); chn->setClickingTogglesState (true);
     keyAtt.add (new AudioProcessorValueTreeState::ButtonAttachment (proc.apvts, "seq_on", *seq));
     keyAtt.add (new AudioProcessorValueTreeState::ButtonAttachment (proc.apvts, "chain_on", *chn));
-    addKey ("DEL", Layout::topKeys[2], 54, 56, "Remove the last pattern from the chain")->onClick = [this] { proc.chainDelete(); };
-    addKey ("CLR CH", Layout::topKeys[3], 54, 56, "Empty the chain")->onClick = [this] { proc.chainClear(); };
-    addKey ("CLEAR", Layout::topKeys[5], 54, 56, "Clear the steps of the current pattern")->onClick = [this] { proc.clearPattern(); grid.repaint(); };
+    addKey ("DEL", Layout::topKeys[2], Layout::topKeyW, Layout::topKeyH, "Remove the last pattern from the chain")->onClick = [this] { proc.chainDelete(); };
+    addKey ("CLR CH", Layout::topKeys[3], Layout::topKeyW, Layout::topKeyH, "Empty the chain")->onClick = [this] { proc.chainClear(); };
+    addKey ("CLEAR", Layout::topKeys[5], Layout::topKeyW, Layout::topKeyH, "Clear the steps of the current pattern")->onClick = [this] { proc.clearPattern(); grid.repaint(); };
 
-    printKey.setBounds (Rectangle<float> (54, 56).withCentre (Layout::topKeys[4]).toNearestInt());
+    printKey.setBounds (Rectangle<float> (Layout::topKeyW, Layout::topKeyH).withCentre (Layout::topKeys[4]).toNearestInt());
     printKey.setTooltip ("PRINT: drag this key into your DAW to drop the pattern (or the whole chain in CHAIN mode) as a MIDI clip");
     addAndMakeVisible (printKey);
 
@@ -343,13 +343,13 @@ PanelView::PanelView (SynsonicsProcessor& p)
     grid.setBounds (Layout::stepWindow.toNearestInt());
     addAndMakeVisible (grid);
 
-    const auto kb = Rectangle<float>::leftTopRightBottom (Layout::patKeys[0].x - 28, Layout::patKeys[0].y - 30, Layout::patKeys[15].x + 28, Layout::patKeys[15].y + Layout::patternNumberDy + 12);
+    const auto kb = Rectangle<float>::leftTopRightBottom (Layout::patKeys[0].x - 34, Layout::patKeys[0].y - 34, Layout::patKeys[15].x + 34, Layout::patKeys[15].y + Layout::patternNumberDy + 12);
     patKeys.setBounds (kb.toNearestInt());
     for (auto c : Layout::patKeys) patKeys.centres.push_back (c - patKeys.getPosition().toFloat());
     patKeys.setTooltip ("Patterns 1-16. Lit = playing, yellow flashing number = next. CHAIN on: click to add to the chain");
     addAndMakeVisible (patKeys);
 
-    pads.setBounds (0, 0, 700, (int) Layout::panelH);
+    pads.setBounds (0, 0, (int) Layout::padAreaW, (int) Layout::padAreaH);
     pads.setTooltip ("Pads: Tom 1, Cymbal (shift-click = closed), Snare, Tom 2");
     addAndMakeVisible (pads);
 
