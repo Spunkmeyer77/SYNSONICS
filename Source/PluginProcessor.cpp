@@ -33,7 +33,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout SynsonicsProcessor::createLa
         return r;
     };
     const char* longName[] = { "Bass Drum", "Snare", "Closed Cym", "Open Cym", "Tom 1", "Tom 2" };
-    const float lvlDef[] = { 80, 38, 50, 50, 80, 80 };
+    const float lvlDef[] = { 80.0f, 24.6f, 30.3f, 28.0f, 54.8f, 54.8f };
     const float decDef[] = { 67, 100, 100, 100, 100, 100 };
     for (int v = 0; v < NumVoices; ++v)
     {

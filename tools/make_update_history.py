@@ -12,6 +12,9 @@ VER = ParagraphStyle('v', fontName='Helvetica-Bold', fontSize=15, textColor=DARK
 B = ParagraphStyle('b', fontName='Helvetica', fontSize=10.5, leading=15, leftIndent=12, bulletIndent=0, textColor=DARK)
 
 RELEASES = [
+    ("Version 1.0.2", "New default levels", [
+        "New default levels, balanced by ear: Bass Drum 80%, Snare 24.6%, Closed Cymbal 30.3%, Open Cymbal 28%, Tom 1 and Tom 2 54.8%.",
+    ]),
     ("Version 1.0.1", "Panel update", [
         "Larger lettering across the panel: voice names, knob captions, key labels and pattern numbers.",
         "The step LEDs are twice the size, in a taller LED window.",
