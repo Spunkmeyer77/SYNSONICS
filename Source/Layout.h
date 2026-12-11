@@ -13,7 +13,6 @@ const juce::Point<float> solo[6] = { { 751.0f, 477.0f }, { 881.5f, 477.0f }, { 9
 constexpr float msKeyW = 32.0f, msKeyH = 35.0f;   // same Mute / Solo keys in every channel
 const juce::Point<float> sdAttack = { 862.0f, 386.0f };
 const juce::Point<float> ohAttack = { 1102.0f, 386.0f };
-const juce::Point<float> velocity = { 362.0f, 792.0f };
 const juce::Point<float> topKeys[8] = { { 98.0f, 760.0f }, { 168.0f, 760.0f }, { 238.0f, 760.0f }, { 98.0f, 844.0f }, { 168.0f, 844.0f }, { 238.0f, 844.0f }, { 308.0f, 760.0f }, { 308.0f, 844.0f } };   // + COPY, PASTE
 constexpr float topKeyW = 54.0f, topKeyH = 56.0f;
 const juce::Point<float> patKeys[16] = { { 1074.0f, 694.0f }, { 1135.0f, 694.0f }, { 1196.0f, 694.0f }, { 1257.0f, 694.0f }, { 1317.0f, 694.0f }, { 1378.0f, 694.0f }, { 1439.0f, 694.0f }, { 1500.0f, 694.0f }, { 1074.0f, 790.0f }, { 1135.0f, 790.0f }, { 1196.0f, 790.0f }, { 1257.0f, 790.0f }, { 1317.0f, 790.0f }, { 1378.0f, 790.0f }, { 1439.0f, 790.0f }, { 1500.0f, 790.0f } };

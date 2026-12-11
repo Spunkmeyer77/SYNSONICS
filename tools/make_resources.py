@@ -58,7 +58,7 @@ for x0, x1 in CHAN:
     pan = np.asarray(img).copy()
     MS_CENTRES.append((cm, cs))
 
-# v1.1.1: COPY / PASTE keys as a 4th column of sequencer keys (x 308); VEL knob moves right to x 362.
+# v1.1.1: COPY / PASTE keys as a 4th column of sequencer keys (x 308); the VEL SENS knob is gone.
 NEWX, VELX = 308, 362
 bg = pan[612:700, 278:392].astype(float)
 bg = np.concatenate([bg, bg[::-1]], axis=0)[:868 - 705]
@@ -69,7 +69,7 @@ for y0, y1 in ((712, 731), (797, 815)):                                         
     pan[y0:y1, NEWX - 35:NEWX + 36] = bg[:y1 - y0, 0:71].astype(np.uint8)
 img = Image.fromarray(pan); d = ImageDraw.Draw(img)
 f16 = ImageFont.truetype('../Resources/RobotoCondensed-Bold.ttf', 15)
-for x, y, t in ((NEWX, 722.5, 'COPY'), (NEWX, 807.5, 'PASTE'), (VELX, 752.5, 'VEL'), (VELX, 822.5, 'SENS')):
+for x, y, t in ((NEWX, 722.5, 'COPY'), (NEWX, 807.5, 'PASTE')):
     d.text((x, y), t, font=f16, fill=LABEL, anchor='mm')
 pan = np.asarray(img).copy()
 Image.fromarray(pan).save('../Resources/panel.png', optimize=False)
@@ -97,7 +97,6 @@ out.append("const juce::Point<float> solo[6] = { " + ", ".join(P(s_, 477) for _,
 out.append("constexpr float msKeyW = 32.0f, msKeyH = 35.0f;   // same Mute / Solo keys in every channel")
 out.append("const juce::Point<float> sdAttack = " + P3(*L3['voices']['sd']['attack']) + ";")
 out.append("const juce::Point<float> ohAttack = " + P3(*L3['voices']['oh']['attack']) + ";")
-out.append("const juce::Point<float> velocity = " + P(VELX, L4['velocity'][1]) + ";")
 tk = L4['top_keys']
 out.append("const juce::Point<float> topKeys[8] = { " + ", ".join(P(*tk[n]) for n in ['SEQ', 'CHAIN', 'DEL', 'CLR CH', 'PRINT', 'CLEAR']) + ", " + P(NEWX, 760) + ", " + P(NEWX, 844) + " };   // + COPY, PASTE")
 out.append("constexpr float topKeyW = 54.0f, topKeyH = 56.0f;")

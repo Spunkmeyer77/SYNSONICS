@@ -54,8 +54,6 @@ juce::AudioProcessorValueTreeState::ParameterLayout SynsonicsProcessor::createLa
                   AudioParameterFloatAttributes().withLabel ("ms")));
     ps.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "oh_att", 1 }, "Open Cym Attack", skewed (0.1f, 2000.0f, 4.0f), 1.5f,
                   AudioParameterFloatAttributes().withLabel ("ms")));
-    ps.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "velsens", 1 }, "Velocity Sens", NormalisableRange<float> (0, 100), 50.0f,
-                  AudioParameterFloatAttributes().withLabel ("%")));
     NormalisableRange<float> outR (-70.0f, 6.0f); outR.setSkewForCentre (-12.0f);
     ps.push_back (std::make_unique<AudioParameterFloat> (ParameterID { "out_gain", 1 }, "Output", outR, 0.0f, AudioParameterFloatAttributes().withLabel ("dB")));
     ps.push_back (std::make_unique<AudioParameterBool> (ParameterID { "seq_on", 1 }, "Seq On", true));
@@ -105,7 +103,6 @@ void SynsonicsProcessor::readParams (EngineParams& p) const
     }
     p.sdAtt = apvts.getRawParameterValue ("sd_att")->load();
     p.ohAtt = apvts.getRawParameterValue ("oh_att")->load();
-    p.velSens = apvts.getRawParameterValue ("velsens")->load();
 }
 
 void SynsonicsProcessor::addEvent (int samplePos, int voice, float vel)

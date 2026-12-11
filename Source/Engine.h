@@ -18,7 +18,7 @@ struct EngineParams
     float pan[NumVoices]  { 0, 0, 0, 0, 0, 0 };         // -50..50
     float on[NumVoices]   { 1, 1, 1, 1, 1, 1 };         // mute / solo result
     float sdAtt = 0.8f, ohAtt = 1.5f;                   // ms
-    float velSens = 50.0f;                              // percent
+    float velSens = 50.0f;                              // percent, fixed (no panel control since 1.1.1)
 };
 
 class Engine

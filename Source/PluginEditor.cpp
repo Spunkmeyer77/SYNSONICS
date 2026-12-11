@@ -325,7 +325,6 @@ PanelView::PanelView (SynsonicsProcessor& p)
     }
     addKnob ("sd_att", Layout::sdAttack, "Snare attack (turn up for a reverse-style swell)");
     addKnob ("oh_att", Layout::ohAttack, "Open cymbal attack (turn up for a reverse-style swell)");
-    addKnob ("velsens", Layout::velocity, "Velocity sensitivity");
 
     auto* seq = addKey ("SEQ", Layout::topKeys[0], Layout::topKeyW, Layout::topKeyH, "Sequencer on / off");
     auto* chn = addKey ("CHAIN", Layout::topKeys[1], Layout::topKeyW, Layout::topKeyH, "Chain mode: pattern keys add patterns to the chain");

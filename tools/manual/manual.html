@@ -102,7 +102,7 @@ ul { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
 <li>Six analog-modelled voices: Bass Drum, Snare, Closed Cymbal, Open Cymbal, Tom 1, Tom 2</li>
 <li>Four playable pads with velocity, laid out like the original</li>
 <li>Level, Tune, Decay and Pan per voice, plus Attack on Snare and Open Cymbal</li>
-<li>Mute and Solo per voice, Velocity Sensitivity, Output fader</li></ul></div>
+<li>Mute and Solo per voice, Output fader</li></ul></div>
 <div><h3>&nbsp;</h3><ul>
 <li>16-step sequencer locked to your DAW's tempo and transport</li>
 <li>16 pattern memories and a chain of up to 8 patterns</li>
@@ -224,8 +224,8 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 
 <section class="long" id="overview">
 <h2><span class="num">8</span>Panel overview</h2>
-<p>The panel has two decks. The <b>upper deck</b> is the instrument: the four pads on the left, the six voice channels in the middle and the output fader on the right. The <b>lower strip</b> is the sequencer: the sequencer keys and velocity knob on the left, the LED step grid in the middle and the 16 pattern keys on the right.</p>
-<figure><img src="fig_overview.png"><figcaption>The SYNSONICS 1.1.1 panel, with its sections marked A to H.</figcaption></figure>
+<p>The panel has two decks. The <b>upper deck</b> is the instrument: the four pads on the left, the six voice channels in the middle and the output fader on the right. The <b>lower strip</b> is the sequencer: the sequencer keys on the left, the LED step grid in the middle and the 16 pattern keys on the right.</p>
+<figure><img src="fig_overview.png"><figcaption>The SYNSONICS 1.1.1 panel, with its sections marked A to G.</figcaption></figure>
 <table>
 <tr><th style="width:9%"></th><th style="width:22%">Section</th><th>What it does</th><th style="width:10%">Chapter</th></tr>
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#f28c33"></span><b>A</b></td><td>Pads</td><td>Play Tom 1, Cymbal, Snare and Tom 2 with the mouse; LEDs light up on every hit</td><td>9</td></tr>
@@ -233,9 +233,8 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#8cd959"></span><b>C</b></td><td>Output</td><td>Master output fader and the version number</td><td>11</td></tr>
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#f266a6"></span><b>D</b></td><td>Logo</td><td>Click the SYNSONICS / Transistor Labs logo to open the About window</td><td>19</td></tr>
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#ffd133"></span><b>E</b></td><td>Sequencer keys</td><td>SEQ, CHAIN, DEL, CLR CH, PRINT, CLEAR, COPY, PASTE</td><td>12 to 15</td></tr>
-<tr><td style="white-space:nowrap"><span class="sw" style="background:#b38cf2"></span><b>F</b></td><td>Velocity</td><td>VEL SENS: how much velocity affects loudness</td><td>11</td></tr>
-<tr><td style="white-space:nowrap"><span class="sw" style="background:#4de6cc"></span><b>G</b></td><td>Step grid</td><td>6 rows × 16 steps; click to program your beat</td><td>12</td></tr>
-<tr><td style="white-space:nowrap"><span class="sw" style="background:#fa7359"></span><b>H</b></td><td>Patterns</td><td>16 pattern memories; select, queue and chain them</td><td>13, 14</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#4de6cc"></span><b>F</b></td><td>Step grid</td><td>6 rows × 16 steps; click to program your beat</td><td>12</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#fa7359"></span><b>G</b></td><td>Patterns</td><td>16 pattern memories; select, queue and chain them</td><td>13, 14</td></tr>
 </table>
 </section>
 
@@ -295,8 +294,8 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <ul><li><b>M</b> silences that voice.</li>
 <li><b>S</b> plays only the soloed voices. You can solo several voices at once. While any voice is soloed, all others are silent.</li>
 <li>Mute and Solo fade in and out smoothly, so they don't click, and they also work in the middle of a playing pattern.</li></ul>
-<h3>VEL SENS (velocity sensitivity)</h3>
-<p>The VEL SENS knob in the sequencer strip sets how much the strength of a hit (pad position or MIDI velocity) changes the loudness. At <b>0%</b> every hit is equally loud, like a classic drum machine. At <b>100%</b> soft notes are very quiet. The default is <b>50%</b>. Sequencer steps always play at a fixed strong velocity (100).</p>
+<h3>Velocity</h3>
+<p>SYNSONICS responds to velocity like the original's touch pads: harder hits are louder. Play from a MIDI keyboard or pad controller and the velocity you play, or record in your DAW, shapes every hit. Clicking a pad works the same way: near the centre is louder. To change the dynamics afterwards, edit the note velocities in your DAW's MIDI editor. Sequencer steps always play at a fixed strong velocity (100).</p>
 </div>
 <div style="flex:0 0 55mm"><figure style="margin-top:0"><img src="fig_output.png"><figcaption>The output section on the right of the upper deck.</figcaption></figure>
 <h3>Output fader</h3>
@@ -323,7 +322,7 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <li>You can edit while the DAW is playing; changes are heard on the next pass.</li>
 </ul>
 <h3>Sequencer keys</h3>
-<div class="cols"><div style="flex:0 0 58mm"><figure style="margin-top:0"><img src="fig_seqkeys.png"><figcaption>The eight sequencer keys and the VEL SENS knob.</figcaption></figure></div>
+<div class="cols"><div style="flex:0 0 58mm"><figure style="margin-top:0"><img src="fig_seqkeys.png"><figcaption>The eight sequencer keys.</figcaption></figure></div>
 <div><table><tr><th style="width:22%">Key</th><th>Function</th></tr>
 <tr><td><span class="k">SEQ</span></td><td>Sequencer on (lit) or off. When off, the patterns are silent but still keep time, so you can drop the beat in and out. The pads and MIDI always play. It is on by default.</td></tr>
 <tr><td><span class="k">CHAIN</span></td><td>Chain mode on or off (chapter 14).</td></tr>
@@ -437,7 +436,7 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <div class="tip"><b class="t">Real hi-hat behaviour</b>Program a Closed Cym on the step after an Open Cym: the closed hit chokes the open one, just like closing a hi-hat pedal.</div>
 </div><div>
 <div class="tip"><b class="t">Electro zaps</b>Tom 1 TUNE at +18 to +30 with a short DECAY gives the classic early-80s laser "pew". Answer it with Tom 2 tuned down.</div>
-<div class="tip"><b class="t">Machine feel or human feel</b>VEL SENS at 0% for hard, even electro beats; 70–100% when playing live from a pad controller.</div>
+<div class="tip"><b class="t">Machine feel or human feel</b>Use the sequencer for hard, even electro beats. Play or record from a MIDI keyboard or pad controller when you want accents and ghost notes.</div>
 <div class="tip"><b class="t">Authentic 1981</b>Start from the defaults: they match the original. Keep the Bass Drum DECAY low for the hardware's clicky kick, and pan the toms apart for width.</div>
 </div></div>
 </section>
