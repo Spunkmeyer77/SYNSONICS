@@ -72,6 +72,15 @@ void ui::StepGrid::paint (Graphics& g)
     const int pat = proc.currentPattern();
     const int play = proc.playingStep();
     const float rr = jmin (cw, ch) * 0.27f;
+    // divider lines every 4 steps (beat reference), drawn under the LEDs
+    for (int k = 4; k < 16; k += 4)
+    {
+        const float x = cw * (float) k, top = 6.0f, bot = (float) getHeight() - 6.0f;
+        g.setColour (Colours::black.withAlpha (0.85f));
+        g.drawLine (x, top, x, bot, 4.0f);
+        g.setColour (Colour (0xffd95947).withAlpha (0.55f));
+        g.drawLine (x, top, x, bot, 1.2f);
+    }
     for (int r = 0; r < 6; ++r)
         for (int c = 0; c < 16; ++c)
         {

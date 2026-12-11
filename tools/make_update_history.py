@@ -12,9 +12,10 @@ VER = ParagraphStyle('v', fontName='Helvetica-Bold', fontSize=15, textColor=DARK
 B = ParagraphStyle('b', fontName='Helvetica', fontSize=10.5, leading=15, leftIndent=12, bulletIndent=0, textColor=DARK)
 
 RELEASES = [
-    ("Version 1.1.1", "Open cymbal default, matching Mute / Solo keys", [
+    ("Version 1.1.1", "Open cymbal default, matching Mute / Solo keys, beat dividers", [
         "New default Decay for the Open Cymbal: 32.5% (was 100%).",
         "Mute and Solo keys are now the same size and spacing in all six channels.",
+        "Step grid: thin divider lines every 4 steps, as a beat reference.",
         "User manual included with the download.",
     ]),
     ("Version 1.1.0", "New layout", [
