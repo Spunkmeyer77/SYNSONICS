@@ -71,6 +71,19 @@ int main (int argc, char** argv)
     p->processBlock (buf, midi);
     std::printf ("MIDI 36+46 -> %s (was %s)\n", counts().toRawUTF8(), before.toRawUTF8());
 
+    // COPY / PASTE + new decay defaults (fresh instance, transport stopped)
+    {
+        std::unique_ptr<SynsonicsProcessor> c (dynamic_cast<SynsonicsProcessor*> (createPluginFilter()));
+        const bool emptyPaste = c->pastePattern();
+        c->setStep (0, 0, true); c->setStep (2, 6, true); c->setStep (5, 15, true);
+        c->copyPattern(); c->patternClick (4); const bool was = c->getStep (4, 0, 0);
+        c->pastePattern();
+        const bool same = c->getStep (4, 0, 0) && c->getStep (4, 2, 6) && c->getStep (4, 5, 15) && ! c->getStep (4, 1, 0);
+        std::printf ("copy/paste: empty paste %s, pattern 5 before %d, after copy of 1 %s | CH decay %.7f OH decay %.7f\n",
+                     emptyPaste ? "WRONG" : "ignored", (int) was, same ? "identical" : "DIFFERENT",
+                     c->apvts.getRawParameterValue ("ch_dec")->load(), c->apvts.getRawParameterValue ("oh_dec")->load());
+    }
+
     // state round trip
     juce::MemoryBlock mb; p->getStateInformation (mb);
     std::unique_ptr<SynsonicsProcessor> q (dynamic_cast<SynsonicsProcessor*> (createPluginFilter()));

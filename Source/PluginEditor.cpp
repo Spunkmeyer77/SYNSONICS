@@ -334,6 +334,8 @@ PanelView::PanelView (SynsonicsProcessor& p)
     keyAtt.add (new AudioProcessorValueTreeState::ButtonAttachment (proc.apvts, "chain_on", *chn));
     addKey ("DEL", Layout::topKeys[2], Layout::topKeyW, Layout::topKeyH, "Remove the last pattern from the chain")->onClick = [this] { proc.chainDelete(); };
     addKey ("CLR CH", Layout::topKeys[3], Layout::topKeyW, Layout::topKeyH, "Empty the chain")->onClick = [this] { proc.chainClear(); };
+    addKey ("COPY", Layout::topKeys[6], Layout::topKeyW, Layout::topKeyH, "Copy the steps of the current pattern")->onClick = [this] { proc.copyPattern(); };
+    addKey ("PASTE", Layout::topKeys[7], Layout::topKeyW, Layout::topKeyH, "Paste the copied steps into the current pattern (replaces its steps)")->onClick = [this] { if (proc.pastePattern()) grid.repaint(); };
     addKey ("CLEAR", Layout::topKeys[5], Layout::topKeyW, Layout::topKeyH, "Clear the steps of the current pattern")->onClick = [this] { proc.clearPattern(); grid.repaint(); };
 
     printKey.setBounds (Rectangle<float> (Layout::topKeyW, Layout::topKeyH).withCentre (Layout::topKeys[4]).toNearestInt());

@@ -232,7 +232,7 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#40b3f2"></span><b>B</b></td><td>Voice channels</td><td>Level, Tune / Tone, Decay, Pan, Attack, Mute and Solo for the six voices</td><td>10, 11</td></tr>
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#8cd959"></span><b>C</b></td><td>Output</td><td>Master output fader and the version number</td><td>11</td></tr>
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#f266a6"></span><b>D</b></td><td>Logo</td><td>Click the SYNSONICS / Transistor Labs logo to open the About window</td><td>19</td></tr>
-<tr><td style="white-space:nowrap"><span class="sw" style="background:#ffd133"></span><b>E</b></td><td>Sequencer keys</td><td>SEQ, CHAIN, DEL, CLR CH, PRINT, CLEAR</td><td>12 to 15</td></tr>
+<tr><td style="white-space:nowrap"><span class="sw" style="background:#ffd133"></span><b>E</b></td><td>Sequencer keys</td><td>SEQ, CHAIN, DEL, CLR CH, PRINT, CLEAR, COPY, PASTE</td><td>12 to 15</td></tr>
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#b38cf2"></span><b>F</b></td><td>Velocity</td><td>VEL SENS: how much velocity affects loudness</td><td>11</td></tr>
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#4de6cc"></span><b>G</b></td><td>Step grid</td><td>6 rows × 16 steps; click to program your beat</td><td>12</td></tr>
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#fa7359"></span><b>H</b></td><td>Patterns</td><td>16 pattern memories; select, queue and chain them</td><td>13, 14</td></tr>
@@ -272,7 +272,7 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <tr><th>Voice</th><th>Level (default)</th><th>Tune / Tone range</th><th>Decay range (default)</th><th>Attack (default)</th><th>Pan</th></tr>
 <tr><td>Bass Drum</td><td>0–100% (80%)</td><td>−12 to +12 semitones</td><td>25–400% (67%)</td><td>–</td><td>L50–R50 (C)</td></tr>
 <tr><td>Snare</td><td>0–100% (24.6%)</td><td>−12 to +12 semitones</td><td>25–400% (100%)</td><td>0.1 ms–2 s (0.8 ms)</td><td>L50–R50 (C)</td></tr>
-<tr><td>Closed Cym</td><td>0–100% (30.3%)</td><td>Tone −24 to 0</td><td>25–400% (100%)</td><td>–</td><td>L50–R50 (C)</td></tr>
+<tr><td>Closed Cym</td><td>0–100% (30.3%)</td><td>Tone −24 to 0</td><td>25–400% (67.4%)</td><td>–</td><td>L50–R50 (C)</td></tr>
 <tr><td>Open Cym</td><td>0–100% (28%)</td><td>Tone −24 to 0</td><td>25–1000% (32.5%)</td><td>0.1 ms–2 s (1.5 ms)</td><td>L50–R50 (C)</td></tr>
 <tr><td>Tom 1</td><td>0–100% (54.8%)</td><td>−30 to +30 semitones</td><td>25–400% (100%)</td><td>–</td><td>L50–R50 (C)</td></tr>
 <tr><td>Tom 2</td><td>0–100% (54.8%)</td><td>−12 to +12 semitones</td><td>25–400% (100%)</td><td>–</td><td>L50–R50 (C)</td></tr>
@@ -323,14 +323,16 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <li>You can edit while the DAW is playing; changes are heard on the next pass.</li>
 </ul>
 <h3>Sequencer keys</h3>
-<div class="cols"><div style="flex:0 0 58mm"><figure style="margin-top:0"><img src="fig_seqkeys.png"><figcaption>The six sequencer keys and the VEL SENS knob.</figcaption></figure></div>
+<div class="cols"><div style="flex:0 0 58mm"><figure style="margin-top:0"><img src="fig_seqkeys.png"><figcaption>The eight sequencer keys and the VEL SENS knob.</figcaption></figure></div>
 <div><table><tr><th style="width:22%">Key</th><th>Function</th></tr>
 <tr><td><span class="k">SEQ</span></td><td>Sequencer on (lit) or off. When off, the patterns are silent but still keep time, so you can drop the beat in and out. The pads and MIDI always play. It is on by default.</td></tr>
 <tr><td><span class="k">CHAIN</span></td><td>Chain mode on or off (chapter 14).</td></tr>
 <tr><td><span class="k">DEL</span></td><td>Removes the last pattern from the chain.</td></tr>
 <tr><td><span class="k">CLR CH</span></td><td>Empties the whole chain.</td></tr>
 <tr><td><span class="k">PRINT</span></td><td>Drag it into your DAW to drop the beat as a MIDI clip (chapter 15).</td></tr>
-<tr><td><span class="k">CLEAR</span></td><td>Erases all steps of the current pattern. <b>There is no undo</b>, so use your DAW's preset save first if you want to keep a version.</td></tr></table></div></div>
+<tr><td><span class="k">CLEAR</span></td><td>Erases all steps of the current pattern. <b>There is no undo</b>, so use your DAW's preset save first if you want to keep a version.</td></tr>
+<tr><td><span class="k">COPY</span></td><td>Copies the steps of the current pattern.</td></tr>
+<tr><td><span class="k">PASTE</span></td><td>Pastes the copied steps into the current pattern, replacing its steps (chapter 13).</td></tr></table></div></div>
 </section>
 
 <section class="ch" id="patterns">
@@ -342,6 +344,8 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <li><b>While the DAW is playing</b>, clicking a pattern key <b>queues</b> it: the current pattern plays to the end of its bar, then the new one starts on the next downbeat, so changes are always in time. The number of the queued pattern <b>flashes yellow</b> until it starts.</li>
 <li>Changed your mind? Click the playing pattern again before the bar ends to cancel the change.</li>
 </ul>
+<h3>Copying a pattern</h3>
+<p>To build variations quickly, select the pattern you want to copy and press <span class="k">COPY</span>. Then select another pattern and press <span class="k">PASTE</span>: its steps are replaced by the copied ones, ready to edit, for example to add a fill. The copy stays available, so you can paste it into as many patterns as you like.</p>
 </section>
 
 <section class="ch" id="chain">

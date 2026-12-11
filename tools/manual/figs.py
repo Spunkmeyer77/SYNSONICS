@@ -68,7 +68,7 @@ def overview():
     # name, region, badge position (panel coords)
     regs = [('A', 'PADS', (52, 38, 556, 528), (52, 38)), ('B', 'VOICE CHANNELS', (652, 56, 816, 478), (1060, 56)),
             ('C', 'OUTPUT', (1490, 60, 82, 520), (1622, 320)), ('D', 'LOGO / ABOUT', (60, 602, 236, 104), (-32, 654)),
-            ('E', 'SEQUENCER KEYS', (62, 708, 216, 162), (-32, 790)), ('F', 'VELOCITY', (294, 736, 86, 100), (337, 856)),
+            ('E', 'SEQUENCER KEYS', (62, 708, 282, 162), (-32, 790)), ('F', 'VELOCITY', (340, 736, 46, 100), (363, 856)),
             ('G', 'STEP GRID', (388, 612, 630, 248), (703, 612)), ('H', 'PATTERNS', (1036, 620, 494, 220), (1036, 620))]
     for k, name, (x, y, w, h), (bx, by) in regs:
         c = COL[k]; rrect(cr, m + x, top + y, w, h, 12)
@@ -119,7 +119,7 @@ def strip():
 
 # ---------------------------------------------------------------- sequencer controls (keys printed on panel)
 def seqkeys():
-    PANEL.crop((48, 596, 392, 884)).save('fig_seqkeys.png')
+    PANEL.crop((48, 596, 394, 884)).save('fig_seqkeys.png')
 
 # ---------------------------------------------------------------- step grid with step numbers + beats
 def grid():

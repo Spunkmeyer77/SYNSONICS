@@ -49,6 +49,9 @@ public:
     void chainDelete();
     void chainClear();
     void clearPattern();
+    void copyPattern();                                   // current pattern -> clipboard
+    bool pastePattern();                                  // clipboard -> current pattern (false if empty)
+    bool hasClipboard() const { return clipFull; }
     bool patternUsed (int p) const;
     int  currentPattern() const { return cur.load(); }
     int  nextPattern() const;
@@ -75,6 +78,8 @@ private:
 
     // sequencer data (lock-free: UI writes, audio reads)
     std::array<std::array<std::atomic<uint16_t>, syn::NumVoices>, NumPatterns> steps {};
+    std::array<uint16_t, syn::NumVoices> clip {};          // COPY / PASTE clipboard (message thread)
+    bool clipFull = false;
     std::atomic<int> cur { 0 }, queued { -1 }, playStep { -1 }, chainLen { 0 }, chainPos { -1 };
     std::array<std::atomic<int>, MaxChain> chain {};
     std::atomic<bool> running { false };

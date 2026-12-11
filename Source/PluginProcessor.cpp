@@ -34,7 +34,7 @@ juce::AudioProcessorValueTreeState::ParameterLayout SynsonicsProcessor::createLa
     };
     const char* longName[] = { "Bass Drum", "Snare", "Closed Cym", "Open Cym", "Tom 1", "Tom 2" };
     const float lvlDef[] = { 80.0f, 24.6f, 30.3f, 28.0f, 54.8f, 54.8f };
-    const float decDef[] = { 67, 100, 100, 32.5143967f, 100, 100 };
+    const float decDef[] = { 67, 100, 67.4036789f, 32.5143967f, 100, 100 };
     for (int v = 0; v < NumVoices; ++v)
     {
         String k = voiceKey (v), n = longName[v];
@@ -267,6 +267,21 @@ void SynsonicsProcessor::chainClear() { chainLen.store (0); chainPos.store (-1);
 void SynsonicsProcessor::clearPattern()
 {
     for (auto& v : steps[(size_t) cur.load()]) v.store (0);
+}
+
+void SynsonicsProcessor::copyPattern()
+{
+    const auto& src = steps[(size_t) cur.load()];
+    for (size_t v = 0; v < clip.size(); ++v) clip[v] = src[v].load();
+    clipFull = true;
+}
+
+bool SynsonicsProcessor::pastePattern()
+{
+    if (! clipFull) return false;
+    auto& dst = steps[(size_t) cur.load()];
+    for (size_t v = 0; v < clip.size(); ++v) dst[v].store (clip[v]);
+    return true;
 }
 
 bool SynsonicsProcessor::patternUsed (int p) const

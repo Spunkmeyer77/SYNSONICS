@@ -12,8 +12,9 @@ VER = ParagraphStyle('v', fontName='Helvetica-Bold', fontSize=15, textColor=DARK
 B = ParagraphStyle('b', fontName='Helvetica', fontSize=10.5, leading=15, leftIndent=12, bulletIndent=0, textColor=DARK)
 
 RELEASES = [
-    ("Version 1.1.1", "Open cymbal default, matching Mute / Solo keys, beat dividers", [
-        "New default Decay for the Open Cymbal: 32.5% (was 100%).",
+    ("Version 1.1.1", "Copy / paste patterns, new cymbal decay defaults, matching Mute / Solo keys, beat dividers", [
+        "New default Decay for the Open Cymbal: 32.5% (was 100%), and for the Closed Cymbal: 67.4% (was 100%).",
+        "New COPY and PASTE keys: copy a pattern's steps and paste them into another pattern. The VEL SENS knob moved a little to the right to make room.",
         "Mute and Solo keys are now the same size and spacing in all six channels.",
         "Step grid: thin divider lines every 4 steps, as a beat reference.",
         "User manual included with the download.",
