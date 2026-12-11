@@ -360,6 +360,7 @@ void SynsonicsProcessor::getStateInformation (juce::MemoryBlock& destData)
     juce::StringArray ch;
     for (int c : getChain()) ch.add (juce::String (c));
     s->setAttribute ("chain", ch.joinIntoString (","));
+    s->setAttribute ("tips", showTips.load() ? 1 : 0);
     copyXmlToBinary (*xml, destData);
 }
 
@@ -377,6 +378,7 @@ void SynsonicsProcessor::setStateInformation (const void* data, int sizeInBytes)
         for (int i = 0; i < len; ++i) chain[(size_t) i].store (juce::jlimit (0, NumPatterns - 1, ch[i].getIntValue()));
         chainLen.store (len); chainPos.store (-1);
         cur.store (juce::jlimit (0, NumPatterns - 1, s->getIntAttribute ("current", 0)));
+        showTips.store (s->getIntAttribute ("tips", 0) != 0);
         queued.store (-1);
         xml->removeChildElement (s, true);
     }

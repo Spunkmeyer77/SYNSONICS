@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>SYNSONICS User Manual 1.1.1</title>
+<html lang="en"><head><meta charset="utf-8"><title>SYNSONICS User Manual 1.1.2</title>
 <style>
 @font-face { font-family: "SynCond"; src: url("SynCond-Bold.ttf"); font-weight: 700; }
 @page { size: A4; margin: 20mm 18mm 20mm 18mm;
-  @bottom-left { content: "SYNSONICS 1.1.1 · User Manual"; font: 8pt Inter; color: #8a8a90; }
+  @bottom-left { content: "SYNSONICS 1.1.2 · User Manual"; font: 8pt Inter; color: #8a8a90; }
   @bottom-right { content: counter(page); font: 700 9pt SynCond; color: #e05a4c; }
   @top-right { content: "TRANSISTOR LABS"; font: 700 8pt SynCond; letter-spacing: 1.5pt; color: #b0b0b5; } }
 @page cover { margin: 0; @bottom-left { content: none; } @bottom-right { content: none; } @top-right { content: none; } }
@@ -109,7 +109,7 @@ ul { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
 <li>PRINT key: drag the pattern or the whole chain into your DAW as MIDI</li>
 <li>General MIDI drum map, resizable window, everything saved with your project</li></ul></div>
 </div>
-<div class="note"><b class="t">New in version 1.1.1</b><b>COPY</b> and <b>PASTE</b> keys for patterns (chapter 13) · divider lines every 4 steps in the step grid (chapter 12) · identical Mute / Solo keys in every channel · new decay defaults for the cymbals (Closed 67.4%, Open 32.5%) · the VEL SENS knob is gone: velocity now always follows your MIDI keyboard (chapters 11 and 16).</div>
+<div class="note"><b class="t">New in versions 1.1.1 and 1.1.2</b>Hover info tags are now off by default, with an on/off switch in the About window (chapter 19) · <b>COPY</b> and <b>PASTE</b> keys for patterns (chapter 13) · divider lines every 4 steps in the step grid (chapter 12) · identical Mute / Solo keys in every channel · new decay defaults for the cymbals (Closed 67.4%, Open 32.5%) · the VEL SENS knob is gone: velocity now always follows your MIDI keyboard (chapters 11 and 16).</div>
 </section>
 
 <section class="ch" id="history">
@@ -140,11 +140,11 @@ ul { margin: 0 0 3mm; padding-left: 5mm; } li { margin-bottom: 1mm; }
 <h2><span class="num">4</span>Installation on macOS</h2>
 <p>Two downloads are available for the Mac. Use the <b>installer</b> unless you have a reason to place the files yourself.</p>
 <table><tr><th>File</th><th>What it does</th></tr>
-<tr><td><code>SYNSONICS-1.1.1-Mac-Installer.pkg</code></td><td>Installs the AU and the VST3 for all users</td></tr>
-<tr><td><code>SYNSONICS-1.1.1-Mac-Plugins-Only.zip</code></td><td>The same two plugins, to copy by hand</td></tr></table>
+<tr><td><code>SYNSONICS-1.1.2-Mac-Installer.pkg</code></td><td>Installs the AU and the VST3 for all users</td></tr>
+<tr><td><code>SYNSONICS-1.1.2-Mac-Plugins-Only.zip</code></td><td>The same two plugins, to copy by hand</td></tr></table>
 
 <div class="warn"><b class="t">macOS security warning: the installer is not notarised</b>
-SYNSONICS is not notarised by Apple. The first time you open the installer, macOS will refuse to open it with a message like <i>"SYNSONICS-1.1.1-Mac-Installer.pkg" cannot be opened because it is from an unidentified developer</i> (or <i>"Apple could not verify…"</i>). This is expected and does not mean the file is damaged. Use one of the two methods below to open it.</div>
+SYNSONICS is not notarised by Apple. The first time you open the installer, macOS will refuse to open it with a message like <i>"SYNSONICS-1.1.2-Mac-Installer.pkg" cannot be opened because it is from an unidentified developer</i> (or <i>"Apple could not verify…"</i>). This is expected and does not mean the file is damaged. Use one of the two methods below to open it.</div>
 
 <h3>Method 1: right-click and Open (macOS 12 Monterey to macOS 14 Sonoma)</h3>
 <div class="cols"><div>
@@ -154,7 +154,7 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <li>A dialog appears that now includes an <b>Open</b> button. Click <b>Open</b>.</li>
 <li>Follow the installer: <b>Continue</b>, <b>Install</b>, enter your Mac password when asked, then <b>Close</b>.</li>
 </ol></div>
-<div><div class="mac"><div class="ico">!</div><div class="ttl">macOS cannot verify the developer of "SYNSONICS-1.1.1-Mac-Installer.pkg". Are you sure you want to open it?</div>By opening this app, you will be overriding system security.<div class="btns"><span>Move to Trash</span><span>Cancel</span><span class="hl">Open</span></div></div>
+<div><div class="mac"><div class="ico">!</div><div class="ttl">macOS cannot verify the developer of "SYNSONICS-1.1.2-Mac-Installer.pkg". Are you sure you want to open it?</div>By opening this app, you will be overriding system security.<div class="btns"><span>Move to Trash</span><span>Cancel</span><span class="hl">Open</span></div></div>
 <p style="text-align:center;font-size:8pt;color:#6a6a72;font-style:italic">Illustration of the dialog: click <b>Open</b>.</p></div></div>
 
 <h3>Method 2: Privacy &amp; Security (macOS 15 Sequoia and later, or if Method 1 shows no Open button)</h3>
@@ -162,11 +162,11 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <ol class="steps">
 <li>Double-click the <code>.pkg</code>. When macOS blocks it, click <b>Done</b> (or <b>OK</b>).</li>
 <li>Open <b>System Settings</b> (Apple menu) and choose <b>Privacy &amp; Security</b>.</li>
-<li>Scroll down to <b>Security</b>. You will see <i>"SYNSONICS-1.1.1-Mac-Installer.pkg" was blocked…</i> Click <b>Open Anyway</b>.</li>
+<li>Scroll down to <b>Security</b>. You will see <i>"SYNSONICS-1.1.2-Mac-Installer.pkg" was blocked…</i> Click <b>Open Anyway</b>.</li>
 <li>Confirm with your password or Touch ID, click <b>Open</b> again, and run the installer.</li>
 </ol></div>
 <div><div class="prefs"><div class="bar"><i></i><i></i><i></i>Privacy &amp; Security</div><div class="body"><div class="side"><div>General</div><div>Appearance</div><div class="on">Privacy &amp; Security</div><div>Desktop &amp; Dock</div></div>
-<div class="main"><b>Security</b><div class="row"><span>"SYNSONICS-1.1.1-Mac-Installer.pkg" was blocked to protect your Mac.</span><span class="btn">Open Anyway</span></div></div></div></div>
+<div class="main"><b>Security</b><div class="row"><span>"SYNSONICS-1.1.2-Mac-Installer.pkg" was blocked to protect your Mac.</span><span class="btn">Open Anyway</span></div></div></div></div>
 <p style="text-align:center;font-size:8pt;color:#6a6a72;font-style:italic">Illustration: the <b>Open Anyway</b> button appears for about an hour after the block.</p></div></div>
 
 <h3>Where the installer puts the plugins</h3>
@@ -187,25 +187,25 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <h2><span class="num">5</span>Installation on Windows</h2>
 <div class="cols"><div>
 <ol class="steps">
-<li>Run <code>SYNSONICS-1.1.1-Windows-Installer.exe</code>.</li>
+<li>Run <code>SYNSONICS-1.1.2-Windows-Installer.exe</code>.</li>
 <li>If Windows shows <b>"Windows protected your PC"</b> (Microsoft Defender SmartScreen), click <b>More info</b>, then <b>Run anyway</b>. The installer is not code-signed, which is why Windows warns about it.</li>
 <li>Accept the administrator prompt and click through the installer. SYNSONICS is installed to the standard VST3 folder:</li>
 </ol>
 <div class="pathbox">C:\Program Files\Common Files\<b>VST3</b>\SYNSONICS.vst3</div>
-<p><b>Plugins-only zip:</b> unpack <code>SYNSONICS-1.1.1-Windows-Plugins-Only.zip</code> and copy the <code>SYNSONICS.vst3</code> folder into the folder above.</p>
+<p><b>Plugins-only zip:</b> unpack <code>SYNSONICS-1.1.2-Windows-Plugins-Only.zip</code> and copy the <code>SYNSONICS.vst3</code> folder into the folder above.</p>
 <p><b>Uninstall:</b> use <b>Settings &gt; Apps</b>, or delete the <code>SYNSONICS.vst3</code> folder.</p>
 </div><div>
-<div class="win"><div class="ttl">Windows protected your PC</div>Microsoft Defender SmartScreen prevented an unrecognised app from starting. Running this app might put your PC at risk.<br><br><u>More info</u><br><br>App: SYNSONICS-1.1.1-Windows-Installer.exe<br>Publisher: Unknown publisher<div class="btns"><span class="hl">Run anyway</span><span>Don't run</span></div></div>
+<div class="win"><div class="ttl">Windows protected your PC</div>Microsoft Defender SmartScreen prevented an unrecognised app from starting. Running this app might put your PC at risk.<br><br><u>More info</u><br><br>App: SYNSONICS-1.1.2-Windows-Installer.exe<br>Publisher: Unknown publisher<div class="btns"><span class="hl">Run anyway</span><span>Don't run</span></div></div>
 <p style="text-align:center;font-size:8pt;color:#6a6a72;font-style:italic">Illustration: <b>Run anyway</b> appears after you click <b>More info</b>.</p></div></div>
 </section>
 
 <section class="ch" id="install-linux">
 <h2><span class="num">6</span>Installation on Linux</h2>
 <ol class="steps">
-<li>Download <code>SYNSONICS-1.1.1-Linux-VST3.tar.gz</code>.</li>
+<li>Download <code>SYNSONICS-1.1.2-Linux-VST3.tar.gz</code>.</li>
 <li>Unpack it into your personal VST3 folder (create it if it does not exist):</li>
 </ol>
-<div class="pathbox">mkdir -p ~/.vst3<br>tar -xzf SYNSONICS-1.1.1-Linux-VST3.tar.gz -C ~/.vst3</div>
+<div class="pathbox">mkdir -p ~/.vst3<br>tar -xzf SYNSONICS-1.1.2-Linux-VST3.tar.gz -C ~/.vst3</div>
 <p>For all users, unpack it into <code>/usr/lib/vst3</code> instead (with <code>sudo</code>). Then rescan plugins in your host (for example Bitwig Studio, Reaper or Ardour). SYNSONICS uses standard desktop libraries (X11, FreeType, ALSA) that every desktop distribution already includes.</p>
 </section>
 
@@ -219,14 +219,14 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <li><b>Or play it from MIDI.</b> Draw notes on the track or play a keyboard or drum controller using the General MIDI drum map (C1 = Bass Drum, D1 = Snare, F#1 = Closed Cymbal, A#1 = Open Cymbal; see chapter 16).</li>
 </ol>
 <div class="tip"><b class="t">Resizing the window</b>Drag the bottom-right corner of the window to make SYNSONICS smaller or larger, from 40% up to 100% (full size, 1592 × 912). The shape of the panel always stays the same.</div>
-<div class="tip"><b class="t">Tooltips</b>Hold the mouse over any control for a moment to see what it does. Knobs show their current value in a small pop-up while you turn them.</div>
+<div class="tip"><b class="t">Hover info tags</b>SYNSONICS can show a small info tag (and the knob value) when you hold the mouse over a control. They are <b>off by default</b> for a clean panel. To turn them on, open the About window (click the SYNSONICS logo) and click <b>HOVER INFO TAGS</b>. Knobs always show their value while you turn them.</div>
 <div class="note"><b class="t">Using knobs and keys</b>Drag a knob up or down to turn it. Double-click a knob to return it to its default setting. The grey keys light up red when they are switched on (SEQ, CHAIN, M, S) or while they are pressed.</div>
 </section>
 
 <section class="long" id="overview">
 <h2><span class="num">8</span>Panel overview</h2>
 <p>The panel has two decks. The <b>upper deck</b> is the instrument: the four pads on the left, the six voice channels in the middle and the output fader on the right. The <b>lower strip</b> is the sequencer: the sequencer keys on the left, the LED step grid in the middle and the 16 pattern keys on the right.</p>
-<figure><img src="fig_overview.png"><figcaption>The SYNSONICS 1.1.1 panel, with its sections marked A to G.</figcaption></figure>
+<figure><img src="fig_overview.png"><figcaption>The SYNSONICS 1.1.2 panel, with its sections marked A to G.</figcaption></figure>
 <table>
 <tr><th style="width:9%"></th><th style="width:22%">Section</th><th>What it does</th><th style="width:10%">Chapter</th></tr>
 <tr><td style="white-space:nowrap"><span class="sw" style="background:#f28c33"></span><b>A</b></td><td>Pads</td><td>Play Tom 1, Cymbal, Snare and Tom 2 with the mouse; LEDs light up on every hit</td><td>9</td></tr>
@@ -453,7 +453,7 @@ SYNSONICS is not notarised by Apple. The first time you open the installer, macO
 <h2><span class="num">19</span>About window, support and credits</h2>
 <div class="cols"><div style="flex:0 0 78mm"><figure style="margin-top:0" class="shadow"><img src="fig_about.png"><figcaption>The About window.</figcaption></figure></div>
 <div>
-<p>Click the <b>SYNSONICS / Transistor Labs</b> logo in the sequencer strip to open the About window. It shows the version and links to the store and to support. Click anywhere to close it.</p>
+<p>Click the <b>SYNSONICS / Transistor Labs</b> logo in the sequencer strip to open the About window. It shows the version and links to the store and to support. The <b>HOVER INFO TAGS</b> switch turns the info tags that appear when you hold the mouse over a control on or off (its light is lit when on). The setting is saved with your project. Click anywhere else to close the window.</p>
 <h3>Support</h3>
 <p>Questions, bug reports or ideas? Write to <b>ticcoross@gmail.com</b>. Please include the SYNSONICS version (shown under the output fader), your operating system and your DAW.</p>
 <p>More instruments and devices: <b>ticcoross.gumroad.com</b></p>

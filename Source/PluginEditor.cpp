@@ -238,8 +238,34 @@ void ui::PrintKey::timerCallback()
 }
 
 // ================================================================ About window
+void ui::TipsToggle::paint (Graphics& g)
+{
+    auto r = getLocalBounds().toFloat().reduced (1.5f);
+    g.setColour (Colour (0xff1a1a1d));
+    g.fillRoundedRectangle (r, r.getHeight() * 0.5f);
+    g.setColour (print.withAlpha (on ? 1.0f : 0.6f));
+    g.drawRoundedRectangle (r, r.getHeight() * 0.5f, 1.5f);
+    const auto led = Rectangle<float> (14.0f, 14.0f).withCentre ({ r.getX() + r.getHeight() * 0.62f, r.getCentreY() });
+    if (on)
+    {
+        g.setColour (Colour (0xffff5a3c).withAlpha (0.35f)); g.fillEllipse (led.expanded (5.0f));
+        g.setColour (Colour (0xffff7a55)); g.fillEllipse (led);
+        g.setColour (Colours::white.withAlpha (0.6f)); g.fillEllipse (led.reduced (4.0f).translated (-1.5f, -1.5f));
+    }
+    else
+    {
+        g.setColour (Colour (0xff3a1612)); g.fillEllipse (led);
+        g.setColour (Colours::black.withAlpha (0.6f)); g.drawEllipse (led, 1.0f);
+    }
+    g.setColour (on ? Colour (0xffe8e8e4) : Colour (0xff9a9a96));
+    g.setFont (printFont (19.0f));
+    g.drawText (String ("HOVER INFO TAGS:  ") + (on ? "ON" : "OFF"), r.withTrimmedLeft (r.getHeight() * 1.1f).withTrimmedRight (14.0f),
+                Justification::centred);
+}
+
 ui::AboutOverlay::AboutOverlay()
 {
+    addAndMakeVisible (tips);
     for (auto* b : { &store, &mail })
     {
         b->setFont (printFont (22.0f), false, Justification::centred);
@@ -250,7 +276,8 @@ ui::AboutOverlay::AboutOverlay()
 
 void ui::AboutOverlay::resized()
 {
-    card = getLocalBounds().toFloat().withSizeKeepingCentre (760.0f, 400.0f);
+    card = getLocalBounds().toFloat().withSizeKeepingCentre (760.0f, 440.0f);
+    tips.setBounds (Rectangle<float> (300.0f, 38.0f).withCentre ({ card.getCentreX(), card.getY() + 362.0f }).toNearestInt());
     store.setBounds (card.withTrimmedTop (262).withHeight (30).reduced (120, 0).toNearestInt());
     mail.setBounds (card.withTrimmedTop (296).withHeight (30).reduced (120, 0).toNearestInt());
 }
@@ -293,7 +320,7 @@ void ui::AboutOverlay::paint (Graphics& g)
     g.drawText ("Modelled on the 1981 Mattel Synsonics Drums, fitted to recordings of the original hardware",
                 card.withTrimmedTop (210).withHeight (24), Justification::centred);
     g.setFont (printFont (14.0f));
-    g.drawText ("click anywhere to close", card.withTrimmedTop (350).withHeight (22), Justification::centred);
+    g.drawText ("click anywhere else to close", card.withTrimmedTop (396).withHeight (22), Justification::centred);
 }
 
 // ================================================================ panel
@@ -347,7 +374,7 @@ PanelView::PanelView (SynsonicsProcessor& p)
     fader.setBounds (Rectangle<float> (Layout::faderX - 34.0f, Layout::faderTop - 40.0f, 68.0f, Layout::faderBottom - Layout::faderTop + 80.0f).toNearestInt());
     fader.setTooltip ("Output level");
     faderAtt = std::make_unique<AudioProcessorValueTreeState::SliderAttachment> (proc.apvts, "out_gain", fader);
-    fader.setPopupDisplayEnabled (true, true, this);
+    fader.setPopupDisplayEnabled (true, false, this);
     addAndMakeVisible (fader);
 
     grid.setBounds (Layout::stepWindow.toNearestInt());
@@ -370,6 +397,8 @@ PanelView::PanelView (SynsonicsProcessor& p)
 
     about.setBounds (getLocalBounds());
     addChildComponent (about);
+    about.tips.onChange = [this] (bool on) { if (onTipsChanged) onTipsChanged (on); };
+    setTips (proc.showTips.load());
 
     for (int v = 0; v < syn::NumVoices; ++v) seenTrig[v] = proc.triggerCount (v);
 }
@@ -380,6 +409,13 @@ PanelView::~PanelView()
     fader.setLookAndFeel (nullptr);
 }
 
+void PanelView::setTips (bool on)
+{
+    about.tips.setOn (on);
+    for (auto* k : knobs) k->setPopupDisplayEnabled (true, on, this);   // value bubble: always while dragging, on hover only if on
+    fader.setPopupDisplayEnabled (true, on, this);
+}
+
 void PanelView::addKnob (const String& id, Point<float> c, const String& tip)
 {
     auto* s = knobs.add (new Slider (Slider::RotaryHorizontalVerticalDrag, Slider::NoTextBox));
@@ -387,7 +423,7 @@ void PanelView::addKnob (const String& id, Point<float> c, const String& tip)
     s->setRotaryParameters (MathConstants<float>::pi * 1.25f, MathConstants<float>::pi * 2.75f, true);
     s->setBounds (Rectangle<float> (Layout::knobSize, Layout::knobSize).withCentre (c).toNearestInt());
     s->setTooltip (tip);
-    s->setPopupDisplayEnabled (true, true, this);
+    s->setPopupDisplayEnabled (true, false, this);
     s->setMouseDragSensitivity (220);
     knobAtt.add (new AudioProcessorValueTreeState::SliderAttachment (proc.apvts, id, *s));
     addAndMakeVisible (s);
@@ -453,9 +489,11 @@ void PanelView::tick()
 
 // ================================================================ editor
 SynsonicsEditor::SynsonicsEditor (SynsonicsProcessor& p)
-    : AudioProcessorEditor (&p), view (p)
+    : AudioProcessorEditor (&p), synProc (p), view (p)
 {
     addAndMakeVisible (view);
+    view.onTipsChanged = [this, &p] (bool on) { p.showTips.store (on); view.setTips (on); applyTips (on); };
+    applyTips (p.showTips.load());
     setResizable (true, true);
     const double ratio = Layout::panelW / Layout::panelH;
     getConstrainer()->setFixedAspectRatio (ratio);
@@ -465,6 +503,19 @@ SynsonicsEditor::SynsonicsEditor (SynsonicsProcessor& p)
 }
 
 SynsonicsEditor::~SynsonicsEditor() { stopTimer(); }
+
+void SynsonicsEditor::timerCallback()
+{
+    view.tick();
+    const bool on = synProc.showTips.load();                 // follow a project / preset load
+    if (on != (tooltips != nullptr)) { view.setTips (on); applyTips (on); }
+}
+
+void SynsonicsEditor::applyTips (bool on)
+{
+    if (on && tooltips == nullptr) tooltips = std::make_unique<TooltipWindow> (this, 600);
+    if (! on) tooltips.reset();
+}
 
 void SynsonicsEditor::resized()
 {

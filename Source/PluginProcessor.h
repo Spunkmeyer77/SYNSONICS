@@ -52,6 +52,7 @@ public:
     void copyPattern();                                   // current pattern -> clipboard
     bool pastePattern();                                  // clipboard -> current pattern (false if empty)
     bool hasClipboard() const { return clipFull; }
+    std::atomic<bool> showTips { false };                 // hover info tags (About window), saved with the project
     bool patternUsed (int p) const;
     int  currentPattern() const { return cur.load(); }
     int  nextPattern() const;

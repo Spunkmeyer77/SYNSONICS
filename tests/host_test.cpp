@@ -79,6 +79,11 @@ int main (int argc, char** argv)
         c->copyPattern(); c->patternClick (4); const bool was = c->getStep (4, 0, 0);
         c->pastePattern();
         const bool same = c->getStep (4, 0, 0) && c->getStep (4, 2, 6) && c->getStep (4, 5, 15) && ! c->getStep (4, 1, 0);
+        const bool tipsDefault = c->showTips.load();
+        c->showTips.store (true); juce::MemoryBlock tb; c->getStateInformation (tb);
+        std::unique_ptr<SynsonicsProcessor> c2 (dynamic_cast<SynsonicsProcessor*> (createPluginFilter()));
+        c2->setStateInformation (tb.getData(), (int) tb.getSize());
+        std::printf ("hover info tags: default %s, saved+restored %s\n", tipsDefault ? "ON (WRONG)" : "off", c2->showTips.load() ? "on" : "LOST");
         std::printf ("copy/paste: empty paste %s, pattern 5 before %d, after copy of 1 %s | CH decay %.7f OH decay %.7f\n",
                      emptyPaste ? "WRONG" : "ignored", (int) was, same ? "identical" : "DIFFERENT",
                      c->apvts.getRawParameterValue ("ch_dec")->load(), c->apvts.getRawParameterValue ("oh_dec")->load());

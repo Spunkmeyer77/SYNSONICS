@@ -79,10 +79,24 @@ private:
     juce::Array<juce::File> made;
 };
 
+class TipsToggle : public juce::Component
+{
+public:
+    std::function<void (bool)> onChange;
+    void setOn (bool b) { on = b; repaint(); }
+    bool isOn() const { return on; }
+    TipsToggle() { setMouseCursor (juce::MouseCursor::PointingHandCursor); }
+    void paint (juce::Graphics&) override;
+    void mouseUp (const juce::MouseEvent& e) override { if (e.mouseWasClicked()) { setOn (! on); if (onChange) onChange (on); } }
+private:
+    bool on = false;
+};
+
 class AboutOverlay : public juce::Component
 {
 public:
     AboutOverlay();
+    TipsToggle tips;
     void paint (juce::Graphics&) override;
     void resized() override;
     void mouseDown (const juce::MouseEvent&) override { setVisible (false); }
@@ -109,6 +123,8 @@ public:
     void paint (juce::Graphics&) override;
     void paintOverChildren (juce::Graphics&) override;
     void tick();
+    void setTips (bool on);                               // hover info tags + value pop-ups on hover
+    std::function<void (bool)> onTipsChanged;
 
 private:
     SynsonicsProcessor& proc;
@@ -144,8 +160,10 @@ public:
     void resized() override;
     void paint (juce::Graphics& g) override { g.fillAll (juce::Colours::black); }
 private:
-    void timerCallback() override { view.tick(); }
+    void timerCallback() override;
+    SynsonicsProcessor& synProc;
     PanelView view;
-    juce::TooltipWindow tooltips { this, 600 };
+    std::unique_ptr<juce::TooltipWindow> tooltips;       // only while hover info tags are on
+    void applyTips (bool on);
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (SynsonicsEditor)
 };

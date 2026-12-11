@@ -12,6 +12,11 @@ VER = ParagraphStyle('v', fontName='Helvetica-Bold', fontSize=15, textColor=DARK
 B = ParagraphStyle('b', fontName='Helvetica', fontSize=10.5, leading=15, leftIndent=12, bulletIndent=0, textColor=DARK)
 
 RELEASES = [
+    ("Version 1.1.2", "Hover info tags switch", [
+        "Hover info tags (the hints and value bubbles that appear when the mouse rests on a control) are now off by default.",
+        "New HOVER INFO TAGS switch in the About window to turn them on. The setting is saved with your project.",
+        "Knobs and the output fader still show their value while you drag them.",
+    ]),
     ("Version 1.1.1", "Copy / paste patterns, new cymbal decay defaults, matching Mute / Solo keys, beat dividers", [
         "New default Decay for the Open Cymbal: 32.5% (was 100%), and for the Closed Cymbal: 67.4% (was 100%).",
         "New COPY and PASTE keys: copy a pattern's steps and paste them into another pattern.",
